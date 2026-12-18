@@ -1,0 +1,51 @@
+{
+  "name": "debtshift",
+  "version": "1.0.0",
+  "description": "An autonomous overnight engineering crew that fixes SonarQube issues and opens draft pull requests.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "night": "tsx src/index.ts night",
+    "once": "tsx src/index.ts once",
+    "status": "tsx src/index.ts status",
+    "report": "tsx src/index.ts report",
+    "doctor": "tsx src/index.ts doctor",
+    "plug-test": "tsx src/index.ts plug-test",
+    "live": "tsx src/index.ts live",
+    "dashboard": "tsx src/index.ts not-built dashboard",
+    "dashboard:build": "tsx src/index.ts not-built dashboard:build"
+  },
+  "keywords": [],
+  "author": "Mansi Yadav",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0",
+    "@octokit/rest": "^22.0.1",
+    "commander": "^15.1.0",
+    "dotenv": "^18.0.10",
+    "execa": "^10.2.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "msw": "^3.0.11",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
