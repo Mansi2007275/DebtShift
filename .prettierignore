@@ -1,0 +1,12 @@
+docs/
+runs/
+dist/
+coverage/
+.ref/
+.agents/
+.tirion/
+state/
+workspace/
+package-lock.json
+AGENTS.md
+CLAUDE.md
