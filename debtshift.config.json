@@ -1,0 +1,53 @@
+{
+  "sonar": { "organization": "mansi2007275", "baseUrl": "https://sonarcloud.io" },
+  "targets": [
+    {
+      "id": "software-discovery-tool",
+      "owner": "Mansi2007275",
+      "repo": "software-discovery-tool",
+      "baseBranch": "master",
+      "enabled": true,
+      "sonarProjectKey": "Mansi2007275_software-discovery-tool",
+      "install": [
+        { "cwd": "backend", "command": "npm", "args": ["ci", "--ignore-scripts", "--no-audit", "--no-fund"] }
+      ],
+      "testCommand": {
+        "cwd": "backend",
+        "command": "node",
+        "args": [
+          "--experimental-vm-modules",
+          "node_modules/jest/bin/jest.js",
+          "--ci",
+          "--json",
+          "--outputFile=debtshift-jest.json"
+        ],
+        "env": {},
+        "timeoutSeconds": 300,
+        "result": "jest-json",
+        "reportFile": "backend/debtshift-jest.json",
+        "knownFailures": ["API Endpoints GET /getSupportedDistros should return distribution data"]
+      },
+      "dependencyRoots": [{ "cwd": "backend" }, { "cwd": "react-frontend" }, { "cwd": "." }]
+    }
+  ],
+  "dependencyJobs": { "enabled": true },
+  "night": { "timeBoxHours": 7, "gapMinutes": 10, "stopNewJobsBeforeEndMinutes": 15, "refillEveryMinutes": 20 },
+  "limits": {
+    "maxFilesChanged": 3,
+    "maxChangedLines": 60,
+    "maxRetries": 2,
+    "tirionTimeoutMinutes": 12,
+    "riskThreshold": 40,
+    "gateWaitMinutes": 20
+  },
+  "budget": { "maxModelUsd": 5, "maxTirionMinutesTotal": 240 },
+  "models": {
+    "agentModel": "claude-haiku-5-5",
+    "agentTimeoutSeconds": 120,
+    "tirionProfile": "claude-plan",
+    "tirionModel": "claude-sonnet-5-5"
+  },
+  "heartbeatMinutes": 5,
+  "branchPrefix": "debtshift/",
+  "dashboardOrigin": "http://localhost:5173"
+}

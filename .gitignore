@@ -1,0 +1,8 @@
+.ref/
+node_modules/
+.env
+state/
+workspace/
+dist/
+STOP
+coverage/
