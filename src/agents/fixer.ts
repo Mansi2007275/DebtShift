@@ -146,6 +146,7 @@ async function runGuard(
   if (!result.ok) {
     await deps.git.resetWorktree(issueKey);
     const rule = result.violations[0]?.split(":")[0] ?? "diff_guard";
+    console.error("GUARD", JSON.stringify({ violations: result.violations, changedFiles, allowedPaths }));
     throw new GuardBlockedError(rule, result.violations.join("; ").slice(0, 300));
   }
   return { changedFileCount: changedFiles.length };

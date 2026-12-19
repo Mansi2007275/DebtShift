@@ -61,7 +61,7 @@ export function tirionArgs(worktree: string, profile: string, model: string, tim
   // prettier-ignore
   return [
     "--cd", worktree, "--prompt", "-", "--mode", "build", "--access", "workspace",
-    "--prompt-permission-mode", "fail-on-ask", "--build-provider-profile", profile, "--build-base-model", model,
+    "--prompt-permission-mode", "auto-approve-ask", "--build-provider-profile", profile, "--build-base-model", model,
     "--timeout", String(timeoutSeconds), "--format", "result-json",
   ];
 }

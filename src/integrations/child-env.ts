@@ -37,7 +37,7 @@ const withoutForbidden = (env: ChildEnv): ChildEnv =>
 
 /** For the claude and tirion CLIs. Tirion does not start without the two app-data folders. */
 export function cliEnv(source: SourceEnv = process.env): ChildEnv {
-  return pick(source, [...BASE_NAMES, "APPDATA", "LOCALAPPDATA"]);
+return pick(source, [...BASE_NAMES, "APPDATA", "LOCALAPPDATA", "ComSpec", "PATHEXT", "ProgramData", "ProgramFiles", "ProgramFiles(x86)", "ProgramW6432", "CommonProgramFiles", "CommonProgramW6432", "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE", "OS"]);
 }
 
 /** A missing credential fails at once instead of waiting for an answer all night. */
