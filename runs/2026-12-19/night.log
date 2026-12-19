@@ -33,3 +33,7 @@
 2026-12-19T06:52:01+05:30 INFO  orch  ORCH target=software-discovery-tool decision=refill found=1 added=0 queued=0 reason=scout
 2026-12-19T06:52:01+05:30 INFO  orch  ORCH target=software-discovery-tool decision=end reason=queue_empty
 2026-12-19T06:52:01+05:30 INFO  run   END target=software-discovery-tool finished=1 reason=queue_empty
+2026-12-19T18:01:10+05:30 WARN  fixer SKIP target=software-discovery-tool job=AaKE7H9j3oUmtaqyOzQv reason=service_error:tirion
+2026-12-19T18:11:15+05:30 WARN  fixer SKIP target=software-discovery-tool job=AaKE7H9j3oUmtaqyOzQv reason=service_error:tirion
+2026-12-19T18:16:24+05:30 WARN  fixer SKIP target=software-discovery-tool job=AaKE7H9j3oUmtaqyOzQv reason=service_error:tirion
+2026-12-19T20:18:04+05:30 WARN  fixer SKIP target=software-discovery-tool job=AaKE7H9j3oUmtaqyOzQv reason=service_error:tirion

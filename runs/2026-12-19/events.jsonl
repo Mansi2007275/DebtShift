@@ -33,3 +33,7 @@
 {"ts":"2026-12-19T06:52:01+05:30","level":"INFO","agent":"orch","event":"ORCH","runId":"r-20261219","targetId":"software-discovery-tool","data":{"decision":"refill","found":1,"added":0,"queued":0},"reason":"scout"}
 {"ts":"2026-12-19T06:52:01+05:30","level":"INFO","agent":"orch","event":"ORCH","runId":"r-20261219","targetId":"software-discovery-tool","data":{"decision":"end"},"reason":"queue_empty"}
 {"ts":"2026-12-19T06:52:01+05:30","level":"INFO","agent":"run","event":"END","runId":"r-20261219","targetId":"software-discovery-tool","data":{"finished":1},"reason":"queue_empty"}
+{"ts":"2026-12-19T18:01:10+05:30","level":"WARN","agent":"fixer","event":"SKIP","runId":"once-AaKE7H9j3oUmtaqyOzQv","targetId":"software-discovery-tool","jobKey":"AaKE7H9j3oUmtaqyOzQv","reason":"service_error:tirion"}
+{"ts":"2026-12-19T18:11:15+05:30","level":"WARN","agent":"fixer","event":"SKIP","runId":"once-AaKE7H9j3oUmtaqyOzQv-r1","targetId":"software-discovery-tool","jobKey":"AaKE7H9j3oUmtaqyOzQv","reason":"service_error:tirion"}
+{"ts":"2026-12-19T18:16:24+05:30","level":"WARN","agent":"fixer","event":"SKIP","runId":"once-AaKE7H9j3oUmtaqyOzQv-r2","targetId":"software-discovery-tool","jobKey":"AaKE7H9j3oUmtaqyOzQv","reason":"service_error:tirion"}
+{"ts":"2026-12-19T20:18:04+05:30","level":"WARN","agent":"fixer","event":"SKIP","runId":"once-AaKE7H9j3oUmtaqyOzQv-r3","targetId":"software-discovery-tool","jobKey":"AaKE7H9j3oUmtaqyOzQv","reason":"service_error:tirion"}

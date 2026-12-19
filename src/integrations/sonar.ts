@@ -189,6 +189,13 @@ export class SonarClient {
     return this.searchAll({ branch: this.options.baseBranch, resolved: "false", ...types });
   }
 
+  /** One open issue of the base branch by its key, or undefined when it is not there (already resolved, wrong key). */
+  async findIssueByKey(key: string): Promise<SonarIssue | undefined> {
+    const { issues } = await this.searchPage({ branch: this.options.baseBranch, resolved: "false", issues: key });
+    const [raw] = issues;
+    return raw === undefined ? undefined : this.toIssue(raw);
+  }
+
   /** The commit SonarQube last analysed there, or undefined when it never did. */
   async analysedSha(scope: Scope): Promise<string | undefined> {
     const params = { project: this.options.projectKey };
