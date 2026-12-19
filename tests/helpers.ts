@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach } from "vitest";
+import type { CallRecord, RetryDeps } from "../src/integrations/retry.js";
 
 const created: string[] = [];
 
@@ -14,6 +15,18 @@ export function tempDir(): string {
 afterEach(() => {
   for (const dir of created.splice(0)) rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
 });
+
+/** Retries without real waiting. Records every attempt and every wait. */
+export function fastRetry() {
+  const records: CallRecord[] = [];
+  const waits: number[] = [];
+  const deps: RetryDeps = {
+    log: (record) => records.push(record),
+    sleep: (ms) => Promise.resolve(waits.push(ms)),
+    random: () => 0,
+  };
+  return { deps, records, waits };
+}
 
 /** Invented values in the right shape. They are not real credentials. */
 export const FAKE_SONAR = "f".repeat(40);

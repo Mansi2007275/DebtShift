@@ -20,6 +20,7 @@ export function claudeUsageLimit(failure: ClaudeFailure): UsageLimitError | unde
 
 /** Call this for failed runs only. `output` is the error field and stderr, never the answer. */
 export function tirionUsageLimit(output: string): UsageLimitError | undefined {
-  const line = output.split("\n").find((candidate) => TIRION_WORDS.test(candidate));
+  // Tirion also prints "rate limited · retrying in 2s" for a short wait that it handles itself.
+  const line = output.split("\n").find((text) => TIRION_WORDS.test(text) && !/retrying in/i.test(text));
   return line === undefined ? undefined : new UsageLimitError("tirion", brief(line));
 }

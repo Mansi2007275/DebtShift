@@ -10,7 +10,7 @@ The build and its unit tests can start now. `doctor` cannot be fully green until
 
 | # | Blocker | Evidence | Needed |
 |---|---|---|---|
-| B2 | `GITHUB_TOKEN` cannot write to the target | 403, 2026-12-18 | Contents and Pull requests: read and write, on `Mansi2007275/software-discovery-tool` |
+| B2 | **Cleared 2026-12-18.** `GITHUB_TOKEN` could not write to the target | Was 403; both write probes now return 422 | Contents and Pull requests: read and write, on `Mansi2007275/software-discovery-tool` |
 | B5 | The crew repo has no commit and no remote, and `.env`'s token gets 404 for `Mansi2007275/DebtShift` | `git`, GitHub API | Needed only for the CI and quality gate items in section 9 |
 | B6 | CI scanning conflicts with Automatic Analysis | `docs/VERIFIED.md`, SonarQube | In SonarQube, turn Automatic Analysis off for `Mansi2007275_DebtShift` only; add `SONAR_TOKEN` as a GitHub Actions secret |
 
@@ -513,7 +513,7 @@ Run in this order. If T1 fails, skip the rest of that target. If T6 fails, T7 to
 - `POST /repos/{o}/{r}/git/refs` with ref `refs/heads/debtshift/doctor-probe` and an all-zero SHA
 - `POST /repos/{o}/{r}/pulls` with `head` and `base` both set to the base branch
 
-403 means no permission (verified). 422 means the token may write and the request was refused as invalid (**expected, not yet seen**; confirm once B2 is fixed). Any other status is FAIL.
+403 means no permission (verified). 422 means the token may write and the request was refused as invalid (verified 2026-12-18). Any other status is FAIL.
 
 **Disabled targets** run T1, T2, T5 and T6 only, report problems as WARN, and show `disabledReason`. They never reach T7 to T9.
 

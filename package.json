@@ -19,6 +19,7 @@
     "doctor": "tsx src/index.ts doctor",
     "plug-test": "tsx src/index.ts plug-test",
     "live": "tsx src/index.ts live",
+    "smoke": "tsx src/scripts/smoke-integrations.ts",
     "dashboard": "tsx src/index.ts not-built dashboard",
     "dashboard:build": "tsx src/index.ts not-built dashboard:build"
   },

@@ -1,28 +1,15 @@
 import { mkdtempSync, rmSync, statfsSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { z } from "zod";
 import { ExternalServiceError } from "../errors.js";
-import { cliEnv, gitEnv } from "../integrations/child-env.js";
-import { tirionUsageLimit } from "../integrations/usage-limit.js";
+import { gitEnv } from "../integrations/child-env.js";
+import { createTirion } from "../integrations/tirion.js";
 import { runCheck } from "./run-check.js";
 import { fail, pass, skip, warn, type CheckContext, type CheckOutcome, type CheckResult } from "./types.js";
 
 const MIN_FREE_GB = 2;
-const TIRION_TIMEOUT_SECONDS = 120;
+const TIRION_TIMEOUT_MINUTES = 2;
 const READY_PROMPT = "Reply with the single word READY. Do not use any tools.";
-
-/** Loose on purpose. Moves to src/integrations/tirion.ts in Prompt 03. */
-export const TirionResultSchema = z.looseObject({
-  schema_version: z.literal(1),
-  session_id: z.string().optional(),
-  outcome: z.looseObject({ status: z.string(), reason: z.string().optional() }),
-  exit_code: z.number().int(),
-  exit_classification: z.string(),
-  final_text: z.string().nullish(),
-  error: z.unknown().optional(),
-  effective_model: z.string().optional(),
-});
 
 export function checkNodeVersion(version: string): CheckOutcome {
   const [major = 0, minor = 0] = version.split(".").map(Number);
@@ -86,40 +73,22 @@ async function checkClaude(context: CheckContext): Promise<CheckOutcome> {
   return pass(`${agentModel} answered; used ${answer.usage.totalTokens} tokens of the plan`);
 }
 
-function parseTirion(stdout: string): z.infer<typeof TirionResultSchema> | undefined {
-  try {
-    return TirionResultSchema.safeParse(JSON.parse(stdout)).data;
-  } catch {
-    return undefined;
-  }
-}
-
-async function runTirion(context: CheckContext, dir: string): Promise<CheckOutcome> {
+async function checkTirion(context: CheckContext, dir: string): Promise<CheckOutcome> {
   const { tirionModel: model, tirionProfile: profile } = context.config.file.models;
   const init = await context.run({ command: "git", args: ["init", "-q"], cwd: dir, env: gitEnv(), timeoutMs: 30_000 });
   if (init.exitCode !== 0) throw new ExternalServiceError("git", "git init failed");
-  // prettier-ignore
-  const args = [
-    "--cd", dir, "--prompt", "-", "--mode", "build", "--access", "workspace",
-    "--prompt-permission-mode", "fail-on-ask", "--build-provider-profile", profile, "--build-base-model", model,
-    "--timeout", String(TIRION_TIMEOUT_SECONDS), "--format", "result-json",
-  ];
-  const timeoutMs = (TIRION_TIMEOUT_SECONDS + 30) * 1000;
-  const run = await context.run({ command: "tirion", args, cwd: dir, env: cliEnv(), timeoutMs, stdin: READY_PROMPT });
-  if (run.timedOut) throw new ExternalServiceError("tirion", `timed out after ${timeoutMs} ms`);
-
-  const result = parseTirion(run.stdout);
-  if (run.exitCode !== 0 || result?.exit_classification !== "success") {
-    const error = result?.error === undefined ? "" : JSON.stringify(result.error);
-    const limit = tirionUsageLimit(`${error}\n${run.stderr}`);
-    if (limit !== undefined) throw limit;
-    const why = `${result?.exit_classification ?? "no result"} ${error} ${run.stderr.trim().slice(-400)}`;
-    throw new ExternalServiceError("tirion", `exit code ${run.exitCode}: ${why}`);
-  }
-  if (result.final_text?.trim() !== "READY") return fail("answered, but not with READY");
-  if (result.effective_model !== model) {
-    return warn(`ran on ${result.effective_model ?? "an unknown model"}, not on ${model}`);
-  }
+  const tirion = createTirion({
+    run: context.run,
+    profile,
+    model,
+    allowedRoot: tmpdir(),
+    retry: { log: () => undefined },
+  });
+  const run = await tirion({ worktree: dir, prompt: READY_PROMPT, timeoutMinutes: TIRION_TIMEOUT_MINUTES });
+  if (run.timedOut) return fail(`timed out after ${TIRION_TIMEOUT_MINUTES} minutes`);
+  if (!run.ok) return fail(`exit code ${run.exitCode}: ${run.failure}`);
+  if (run.summary !== "READY") return fail("answered, but not with READY");
+  if (run.model !== model) return warn(`ran on ${run.model ?? "an unknown model"}, not on ${model}`);
   return pass(`${model} answered; this used a little of the plan`);
 }
 
@@ -146,7 +115,7 @@ export async function runGlobalChecks(context: CheckContext): Promise<CheckResul
     ["developer mode", checkSymlink],
     ["synced folder", () => checkSyncedFolder(context.rootDir)],
     ["claude headless", () => checkClaude(context)],
-    ["tirion headless", () => withTempDir((dir) => runTirion(context, dir))],
+    ["tirion headless", () => withTempDir((dir) => checkTirion(context, dir))],
     ["discord", () => checkDiscord(context)],
   ];
   const results: CheckResult[] = [];

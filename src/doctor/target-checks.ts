@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { z } from "zod";
 import type { Command, Target, TestCommand } from "../config/schema.js";
 import { DebtShiftError, ExternalServiceError } from "../errors.js";
-import { assertRepoSafe, type RepoFile } from "../guards/repo-safety.js";
+import { assertCommitSafe } from "../guards/scan-commit.js";
 import { judgeJestReport } from "../guards/test-baseline.js";
 import { gitEnv, targetEnv } from "../integrations/child-env.js";
 import type { JsonResponse } from "../integrations/http.js";
@@ -46,7 +46,9 @@ class TargetDoctor {
   private github(path: string, body?: unknown): Promise<JsonResponse> {
     const token = this.context.config.env.GITHUB_TOKEN;
     const url = `${GITHUB}/repos/${this.slug}${path}`;
-    return this.context.request({ service: "github", url, token, ...(body === undefined ? {} : { body }) });
+    // The only POSTs are probes that cannot succeed, so repeating them is harmless.
+    const post = body === undefined ? {} : { body, repeatable: true };
+    return this.context.request({ service: "github", url, token, ...post });
   }
 
   private sonar(path: string): Promise<JsonResponse> {
@@ -143,19 +145,7 @@ class TargetDoctor {
       ["clone", "--quiet", "--no-checkout", "--depth=1", `--branch=${this.target.baseBranch}`, url, this.dir],
       parentDir,
     );
-    const shaByPath = new Map<string, string>();
-    const files: RepoFile[] = [];
-    for (const entry of (await this.git(["ls-tree", "-r", "-l", "-z", "HEAD"])).split("\0")) {
-      const match = /^\d+ blob ([0-9a-f]+) +(\d+)\t([\s\S]+)$/.exec(entry);
-      if (match === null) continue; // The end of the list, or a submodule, whose files are never downloaded.
-      const [, sha = "", size = "", path = ""] = match;
-      shaByPath.set(path, sha);
-      files.push({ path, size: Number(size) });
-    }
-    if (files.length === 0) return fail("the repo has no files to scan");
-    const report = await assertRepoSafe(files, (file) =>
-      this.git(["cat-file", "blob", shaByPath.get(file.path) ?? ""]),
-    );
+    const report = await assertCommitSafe((args) => this.git(args), "HEAD");
     return pass(
       `no hidden code found in ${report.scanned} files; ${report.skipped} lockfiles, media or large files not read`,
     );

@@ -51,10 +51,21 @@ The pattern found, which the doctor scan looks for in every target:
 |---|---|---|---|---|
 | software-discovery-tool | yes, of `openmainframeproject/software-discovery-tool` | `master` | 30 open issues | `backend/tests/api.test.js` |
 
-- `GITHUB_TOKEN` gets **403** for both branch and PR creation on the target, while `GET /repos` reports `permissions.push: true`. That field describes the user, not the token. Never use it as a write check.
+- The first `GITHUB_TOKEN` got **403** for both branch and PR creation on the target (the updated one gets 422, which means allowed but invalid), while `GET /repos` reports `permissions.push: true`. That field describes the user, not the token. Never use it as a write check.
 - `GET /repos/Mansi2007275/DebtShift` returns 404 with this token.
 - software-discovery-tool works on Windows without Git Bash: `npm ci --ignore-scripts`, then `node --experimental-vm-modules node_modules/jest/bin/jest.js --ci --json --outputFile=...` in `backend`. 2 tests, 1 known failure: `API Endpoints GET /getSupportedDistros should return distribution data`.
 - `taskkill /PID <pid> /T /F` on a `cmd.exe` also ended its `ping.exe` child.
+
+---
+
+## Facts behind the integrations (2026-12-18)
+
+- **RAN**: GitHub's GraphQL schema has `markPullRequestReadyForReview` and `convertPullRequestToDraft`, both with input `pullRequestId`. Neither was called on a real PR.
+- **RAN**: `issues/search` accepts `branch=master`, pages with `p` and `ps`, and finds one issue with `issues=<key>`. `measures/component` accepts `branch`, and answers 404 for an unknown `pullRequest`.
+- **RAN**: effort values look like `2min`, `30min`, `1h`.
+- **RAN**: `CommandSubagentRunner` accepts our own `Sandbox` object, so Omega supervises Tirion while our code ends the process tree.
+- **RAN**: Git's `sh.exe` and symlinks fail inside Tirion's shell sandbox. The git and Tirion tests need a run outside it.
+- **RAN**: CI on DebtShift `a4cbb3ef` failed only in the SonarQube scan, with the warning that `SONAR_TOKEN` is missing.
 
 ---
 
@@ -815,5 +826,5 @@ These are the gaps found against `CLAUDE.md` and the task description:
 | P19 | Crew repo: CI scan with lcov, gate green on `main` | Project `Mansi2007275_DebtShift` exists with **0 analyses**; the local repo has no commit and no remote; its branch is `master` | Choose CI analysis (turn Automatic Analysis off) to get coverage |
 | P20 | `runs/` is committed; `state/` and `workspace/` are gitignored | `.gitignore` ignores `runs/` and not `state/` or `workspace/` | Fix `.gitignore` when building |
 | P21 | Recipe 39 is "checkpointed workflow", recipe 44 is a usable crash recovery | The folder is `39-crash-safe-workflow`; recipe 44 fails on Windows | Use recipe 39 and the epoch API |
-| P22 | `GITHUB_TOKEN` can push branches and open PRs | On 2026-12-17 it **cannot write** to the fork (403, needs `contents=write`) | Fix the token's permissions before building the Fixer; have `doctor` test write access |
+| P22 | `GITHUB_TOKEN` can push branches and open PRs | On 2026-12-17 it **could not write** to the fork (403, needs `contents=write`). **Resolved 2026-12-18**: with the updated token both write probes return 422. No real push or PR has been made yet | `doctor` tests write access on every run |
 | P23 | A plain `git commit` works unattended | The user's git config has `commit.gpgsign=true`. `gpg` cannot start inside Tirion's sandbox; outside it the signed commit succeeded. Whether it can prompt for a passphrase was not checked | Decide whether bot commits are signed, and set it in the crew's clone; an unanswered prompt would stall the night |

@@ -2,7 +2,7 @@
 
 An autonomous overnight engineering crew. It takes safe SonarQube issues from a target repo, has Tirion fix them in isolated git worktrees, and opens draft pull requests for a person to review. It never merges anything.
 
-**Status:** early. Only the configuration, logging and `doctor` parts are built.
+**Status:** early. The configuration, logging, `doctor` and service clients are built. The agents are not.
 
 ## Setup
 
@@ -21,6 +21,8 @@ Needs Node.js 22.18 or later, git, the `tirion` CLI and the `claude` CLI, both s
 | `npm run doctor -- --target <id>`            | Checks one target only                                  |
 | `npm run doctor -- --notify`                 | Also sends a Discord test message                       |
 | `npm run lint`, `typecheck`, `test:coverage` | Checks for this repo                                    |
+
+`npm run smoke` reads from the real services and creates and removes one real worktree. It pushes nothing.
 
 Not built yet: `night`, `once`, `status`, `report`, `plug-test`, `live` and the dashboard.
 

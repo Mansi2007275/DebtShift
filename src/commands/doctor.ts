@@ -6,7 +6,7 @@ import { runTargetChecks, selectTargets } from "../doctor/target-checks.js";
 import { fail, pass, type CheckContext, type CheckResult } from "../doctor/types.js";
 import { ConfigError } from "../errors.js";
 import { runClaude } from "../integrations/claude-cli.js";
-import { requestJson } from "../integrations/http.js";
+import { createRequestJson } from "../integrations/http.js";
 import { runProcess } from "../integrations/process.js";
 import { createRedactor } from "../logging/redact.js";
 
@@ -22,7 +22,9 @@ export interface DoctorDeps {
   readonly integrations?: Pick<CheckContext, "run" | "claude" | "request">;
 }
 
-const REAL_INTEGRATIONS = { run: runProcess, claude: runClaude, request: requestJson };
+// The doctor has no run log. Its table reports what still fails after the retries.
+const request = createRequestJson({ log: () => undefined });
+const REAL_INTEGRATIONS = { run: runProcess, claude: runClaude, request };
 const CONFIG_ROW = { target: "-", check: "config" };
 
 /** Runs every check, prints the table and returns the exit code. */

@@ -22,14 +22,26 @@ export class ConfigError extends DebtShiftError {
 
 export type ServiceName = "sonarqube" | "github" | "discord" | "git" | "claude" | "tirion" | "process";
 
+export interface ServiceErrorOptions extends ErrorOptions {
+  readonly status?: number;
+  /** True only when repeating the call is safe and could help. */
+  readonly retryable?: boolean;
+  /** How long the service asked us to wait. */
+  readonly retryAfterMs?: number;
+}
+
 export class ExternalServiceError extends DebtShiftError {
   readonly service: ServiceName;
   readonly status: number | undefined;
+  readonly retryable: boolean;
+  readonly retryAfterMs: number | undefined;
 
-  constructor(service: ServiceName, detail: string, options?: ErrorOptions & { status?: number }) {
+  constructor(service: ServiceName, detail: string, options?: ServiceErrorOptions) {
     super("EXTERNAL_SERVICE", `${service}: ${detail}`, options);
     this.service = service;
     this.status = options?.status;
+    this.retryable = options?.retryable ?? false;
+    this.retryAfterMs = options?.retryAfterMs;
   }
 }
 
