@@ -1,5 +1,37 @@
 # Build log
 
+## 2026-12-19 · Prompt 04: job model, durable runs, Orchestrator
+
+Only target: `Mansi2007275/software-discovery-tool`. Nothing was committed or pushed.
+
+**Built**
+- `pipeline/job.ts`: 10 states, 12 steps, an explicit transition table (illegal moves throw), `advanceTo` so a restarted step is harmless
+- `pipeline/store.ts`: the night's jobs in `state/<run>/run.json`, written to a temp file and renamed, so a kill never leaves half a file
+- `omega/durable.ts`: `runStep` runs each step in an Omega journaled epoch (`runOmegaDurableTaskEpoch` + `FileOmegaDurableTaskJournalStore`, one epoch per try of each step). A finished step is skipped on restart; a step killed mid-run is taken over (`takeOverStepIds`) and runs again, so it must check first whether its effect happened. Errors are rethrown unchanged, so a `UsageLimitError` stays one
+- `orchestrator/`: `lock` (one process per night), `claims`, `plan` (one job per file), `budget` (saved in the run file, labelled estimate), `heartbeat`, `stop` (STOP file, SIGINT, SIGTERM, checked before every step), `breaker` (3 failures open it for 10 min), `timebox`, `pause` (usage limit: `PAUSE reason=usage_limit`, retry every 15 min, `UNPAUSE`, never skips and never counts an attempt), `orchestrator` (every decision logged as `ORCH` with a reason)
+- `npm run night` and `npm run status`. Scout and the worker are **stubs**: Scout takes real SonarQube issues unscored; the worker only walks the steps and ends each job SKIPPED with `stub_agents_no_real_work`, never READY
+
+**Real kill test** (`npm run night`, then SIGKILL during step 4 of 12, then restart):
+`RESUME … job=AaKE7H8E3oUmtaqyOzQj step=guard (4/12) run=r-20261219 skippedDone=0`, then `STEP_SKIPPED` for claim, worktree and tirion_fix, and the job ran on from `guard` to the end. The lock left by the dead process was taken over (`afterCrash=true`).
+
+**Differences from Prompt 04**
+- Job states: no `PR_OPENED`; `CLAIMED`/`PR_DRAFT` as in the prompt. `TESTING` may go back to `FIXING` (Tirion retry with test output)
+- The durable run is our own run file plus an Omega journal, not one Omega `DurableRun`: a durable run is one agent run and cannot hold a night of jobs (docs/VERIFIED.md, P4)
+- No exactly-once: a step that was running at the kill runs again. The real Fixer must check before it pushes or opens a PR (decision 6)
+- Added `--stub-limit`, `--stub-step-seconds`, `--exit-when-idle` to `night`; these are for the stubs only
+
+**SonarQube issues:** crew repo: not analysed (nothing pushed since Prompt 03; CI still lacks the `SONAR_TOKEN` secret). Target: 30 open issues, none worked on.
+
+**Tests**
+- `lint`, `typecheck`: pass
+- `test:coverage`: 317 tests in 28 files pass. Lines 95.96 %, statements 94.58 %, functions 94.77 %, branches 90.01 %
+- A test kills a real child process in the middle of a step and checks that finished steps are not repeated
+- `npm run doctor`: 15 pass, 2 warn, 0 fail, 1 skip
+
+**Left behind:** the kill test's `state/` and `runs/2026-12-19/` folders are stub output, not a real night. Delete them before the real run (`runs/` is committed on purpose).
+
+**Not verified:** a real usage-limit pause (tested with a fake clock and a fake error only), the breaker against a real outage, and a Windows `SIGTERM` (Windows does not deliver it the way Linux does; `STOP` file and Ctrl+C are the reliable stops).
+
 ## 2026-12-18 · Prompt 03: integrations
 
 Only target: `Mansi2007275/software-discovery-tool`. The agent committed and pushed nothing, and opened no pull request.

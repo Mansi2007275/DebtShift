@@ -1,7 +1,9 @@
 import { homedir } from "node:os";
 import { buildProgram } from "./cli.js";
 import { runDoctor } from "./commands/doctor.js";
+import { runNightCommand } from "./commands/night.js";
 import { notBuilt } from "./commands/not-built.js";
+import { runStatus } from "./commands/status.js";
 import { DebtShiftError } from "./errors.js";
 import { createRedactor } from "./logging/redact.js";
 
@@ -10,6 +12,8 @@ const err = (text: string) => void process.stderr.write(`${text}\n`);
 
 const program = buildProgram({
   doctor: (options) => runDoctor(options, { rootDir: process.cwd(), out, progress: err }),
+  night: (options) => runNightCommand(options, { rootDir: process.cwd(), out }),
+  status: () => runStatus({ rootDir: process.cwd(), out }),
   notBuilt: (name) => notBuilt(name, err),
   setExitCode: (code) => {
     process.exitCode = code;

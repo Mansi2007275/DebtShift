@@ -1,8 +1,11 @@
 import { Command } from "commander";
 import type { DoctorOptions } from "./commands/doctor.js";
+import type { NightOptions } from "./commands/night.js";
 
 export interface CliActions {
   doctor(options: DoctorOptions): Promise<number>;
+  night(options: NightOptions): Promise<number>;
+  status(): number;
   notBuilt(name: string): number;
   setExitCode(code: number): void;
 }
@@ -19,14 +22,24 @@ export function buildProgram(actions: CliActions): Command {
     .option("--notify", "also send a Discord test message")
     .action(async (options: DoctorOptions) => actions.setExitCode(await actions.doctor(options)));
 
-  program.command("night").description("run the crew for one night").action(unbuilt("night"));
+  program
+    .command("night")
+    .description("run the crew for one night (agents are stubs for now); run it again after a kill to resume")
+    .option("--target <id>", "target to work on")
+    .option("--stub-limit <n>", "the stub Scout takes at most this many real issues", (v) => Number.parseInt(v, 10))
+    .option("--stub-step-seconds <n>", "seconds each stub step takes", Number)
+    .option("--exit-when-idle", "end the night when the queue is empty")
+    .action(async (options: NightOptions) => actions.setExitCode(await actions.night(options)));
   program
     .command("once")
     .description("run the loop for one issue")
     .option("--issue <key>", "SonarQube issue key")
     .option("--scout-only", "only print the queue")
     .action(unbuilt("once"));
-  program.command("status").description("show the current jobs").action(unbuilt("status"));
+  program
+    .command("status")
+    .description("show the current jobs")
+    .action(() => actions.setExitCode(actions.status()));
   program
     .command("report")
     .description("build the morning report")

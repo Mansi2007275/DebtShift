@@ -58,6 +58,14 @@ The pattern found, which the doctor scan looks for in every target:
 
 ---
 
+## Facts behind the durable steps (2026-12-19)
+
+- **RAN**: one `runOmegaDurableTaskEpoch` call per step, `epochId` = `r<round>.<step>.f<failures>`, `stepKind: "activity"`, `takeOverStepIds: [step]`. A handler error is rethrown by our wrapper from a variable, because the receipt only holds a string.
+- **RAN**: after SIGKILL inside a step, a new process skips finished steps and runs the killed one again (`tests/durable.test.ts`, real child process).
+- **RAN**: `npm run night` killed with SIGKILL and restarted logged `RESUME … step=guard (4/12)` and the lock of the dead process was taken over.
+
+---
+
 ## Facts behind the integrations (2026-12-18)
 
 - **RAN**: GitHub's GraphQL schema has `markPullRequestReadyForReview` and `convertPullRequestToDraft`, both with input `pullRequestId`. Neither was called on a real PR.

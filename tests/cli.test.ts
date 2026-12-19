@@ -8,6 +8,8 @@ async function run(...args: string[]) {
   const doctor: DoctorOptions[] = [];
   let exitCode: number | undefined;
   const program = buildProgram({
+    night: () => Promise.resolve(0),
+    status: () => 0,
     doctor: (options) => {
       doctor.push(options);
       return Promise.resolve(0);
@@ -23,10 +25,8 @@ async function run(...args: string[]) {
 
 describe("cli", () => {
   it.each([
-    ["night"],
     ["once", "--issue", "K"],
     ["once", "--scout-only"],
-    ["status"],
     ["report", "--date", "2026-12-20"],
     ["plug-test", "--at-step", "tirion_fix"],
     ["live"],
