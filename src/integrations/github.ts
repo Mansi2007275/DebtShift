@@ -208,6 +208,20 @@ export class GitHubClient {
     });
   }
 
+  /** The text of one file at a ref, or undefined when it does not exist there. Used only to read, never to write. */
+  async getFileContent(path: string, ref: string): Promise<string | undefined> {
+    return this.call("get_file_content", async () => {
+      try {
+        const { data } = await this.octokit.rest.repos.getContent({ ...this.repo, path, ref });
+        if (Array.isArray(data) || data.type !== "file" || data.content === undefined) return undefined;
+        return Buffer.from(data.content, "base64").toString("utf8");
+      } catch (error) {
+        if ((error as OctokitFailure).status === 404) return undefined;
+        throw error;
+      }
+    });
+  }
+
   listCheckRunsForSha(sha: string): Promise<CheckRun[]> {
     return this.call("list_check_runs", async () => {
       const runs = await this.octokit.paginate(this.octokit.rest.checks.listForRef, {

@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, realpathSync, rmSync } from "node:fs";
-import { isAbsolute, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import type { Target } from "../config/schema.js";
 import { ExternalServiceError, GuardBlockedError } from "../errors.js";
 import { isInside } from "../guards/paths.js";
@@ -157,6 +157,32 @@ export class GitClient {
     if (sha === undefined) throw new ExternalServiceError("git", "the base branch could not be read");
     await this.assertScanned(sha);
     return sha;
+  }
+
+  /**
+   * A detached, read-only checkout of the base branch, for Scout's dependency scan (never a crew branch, never
+   * pushed). Reuses the bare base clone's own safety scan, so nothing unscanned is ever checked out here either.
+   */
+  async ensureDependencyCheckout(): Promise<{ path: string; sha: string }> {
+    const sha = await this.ensureBaseClone();
+    const path = join(dirname(this.worktreesDir), "deps");
+    const usable = existsSync(path) && (await this.sameCommit(path, sha));
+    if (!usable) {
+      // 128 is git's answer when the folder is not a worktree or not locked; either way it is safe to drop.
+      await this.git(["worktree", "unlock", path], { accept: [128] });
+      rmSync(path, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      await this.git(["worktree", "prune"]);
+      await this.git(["worktree", "add", "--quiet", "--detach", path, sha]);
+    }
+    return { path, sha };
+  }
+
+  private async sameCommit(path: string, sha: string): Promise<boolean> {
+    try {
+      return (await this.git(["rev-parse", "HEAD"], { cwd: path })).trim() === sha;
+    } catch {
+      return false;
+    }
   }
 
   private locate(issueKey: string): { path: string; branch: string } {

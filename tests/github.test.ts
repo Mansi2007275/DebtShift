@@ -122,6 +122,17 @@ describe("reading", () => {
     expect(runs[0]).toMatchObject({ app: "ci", conclusion: "success" });
   });
 
+  it("reads a file's text at a ref, base64-decoded", async () => {
+    server.use(
+      http.get(`${REPO}/contents/src%2Ffoo.js`, () =>
+        HttpResponse.json({ type: "file", content: Buffer.from("hello\n").toString("base64") }),
+      ),
+      http.get(`${REPO}/contents/missing.js`, () => HttpResponse.json({ message: "Not Found" }, { status: 404 })),
+    );
+    await expect(client().getFileContent("src/foo.js", "master")).resolves.toBe("hello\n");
+    await expect(client().getFileContent("missing.js", "master")).resolves.toBeUndefined();
+  });
+
   it("retries a 502 and reports a 404 at once", async () => {
     let calls = 0;
     server.use(

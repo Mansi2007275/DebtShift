@@ -1,10 +1,12 @@
 import { Command } from "commander";
 import type { DoctorOptions } from "./commands/doctor.js";
 import type { NightOptions } from "./commands/night.js";
+import type { OnceOptions } from "./commands/once.js";
 
 export interface CliActions {
   doctor(options: DoctorOptions): Promise<number>;
   night(options: NightOptions): Promise<number>;
+  once(options: OnceOptions): Promise<number>;
   status(): number;
   notBuilt(name: string): number;
   setExitCode(code: number): void;
@@ -32,10 +34,11 @@ export function buildProgram(actions: CliActions): Command {
     .action(async (options: NightOptions) => actions.setExitCode(await actions.night(options)));
   program
     .command("once")
-    .description("run the loop for one issue")
+    .description("run the loop for one issue (only --scout-only is built so far)")
+    .option("--target <id>", "target to work on")
     .option("--issue <key>", "SonarQube issue key")
-    .option("--scout-only", "only print the queue")
-    .action(unbuilt("once"));
+    .option("--scout-only", "only print the real queue")
+    .action(async (options: OnceOptions) => actions.setExitCode(await actions.once(options)));
   program
     .command("status")
     .description("show the current jobs")

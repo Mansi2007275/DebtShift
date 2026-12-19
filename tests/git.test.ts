@@ -114,6 +114,26 @@ describe("worktrees", { timeout: 60_000 }, () => {
   });
 });
 
+describe("ensureDependencyCheckout", { timeout: 60_000 }, () => {
+  it("checks out the base branch, detached, for Scout's dependency scan", async () => {
+    const { client, remote } = setup();
+    const { path, sha } = await client.ensureDependencyCheckout();
+    expect(sha).toBe(git(remote, "rev-parse", "master"));
+    expect(readFileSync(join(path, "a.js"), "utf8")).toBe("one\ntwo\n");
+    expect(git(path, "rev-parse", "--abbrev-ref", "HEAD")).toBe("HEAD"); // detached, not a crew branch
+  });
+
+  it("is reused when it is already at the base commit", async () => {
+    const { client } = setup();
+    const first = await client.ensureDependencyCheckout();
+    writeFileSync(join(first.path, "scratch.txt"), "kept\n");
+    const second = await client.ensureDependencyCheckout();
+    expect(second.path).toBe(first.path);
+    expect(existsSync(join(second.path, "scratch.txt"))).toBe(true);
+  });
+
+});
+
 describe("diff", { timeout: 60_000 }, () => {
   it("covers new, changed and deleted files, before and after a commit", async () => {
     const { client } = setup();

@@ -1,5 +1,38 @@
 # Build log
 
+## 2026-12-19 · Prompt 05: Scout agent with explainable risk scoring
+
+Only target: `Mansi2007275/software-discovery-tool`. Dependency jobs on (`npm outdated` + `npm audit`, patch/minor auto, major always `NEEDS_HUMAN`). Nothing was committed or pushed.
+
+**Built**
+- `src/guards/risk.ts`: `scoreIssue(issue, context)` — every signal from the Prompt 05 table (VULNERABILITY/SECURITY_HOTSPOT and a major dependency bump always `needs_human`; BLOCKER/CRITICAL +30; effort over 30 min +20; no test file +20; exported/public symbol +15; rule failed twice +25; CODE_SMELL ≤10 min effort −10; the LLM's "yes" +15). Each reason is a plain sentence ending in its own `(+N)`/`(-N)`. `isBorderline` picks the threshold−10..threshold band Scout asks the LLM about
+- `src/agents/scout.ts`: the real Scout — fetches open Sonar issues plus (when configured) dependency findings, drops skip-listed rules, scores every issue, asks the LLM only for borderline scores, groups nothing itself (file-grouping already lives in `src/orchestrator/plan.ts`), and orders the queue lowest-score first, then higher severity, then lower effort. Logs one `SCOUT` event per issue
+- `src/omega/claude-provider.ts`: wraps the Claude CLI's Haiku plan sign-in as a real Omega `ModelProvider` (`generate`, text only, `tools: []` enforced) — the exact recipe in docs/VERIFIED.md ("Claude CLI as an Omega model provider")
+- `src/omega/scout-asker.ts`: `createOmega({ providers: [claudeProvider], agents: [...], askAgents: false })` plus `app.runJson` with a yes/no + one-sentence-reason schema, for the one borderline-risk question in Prompt 05. Any failure (bad JSON, timeout, usage limit) is read as "no answer": it can never lower or force the score
+- `src/memory/learning.ts`: `LearningStore` on Omega's real `FileMemoryStore` (`workspace` scope, one record per rule, JSON content holding `{ ready, skipped, mergedByHuman, closedByHuman }`). `failedTwice` backs the "rule failed twice before" signal; `skipList` returns every rule a human has closed at least once
+- `src/guards/repo-probe.ts`: `hasTestFile` (checks `.test`/`.spec` siblings and a `src/` → `test(s)/` mirror via `GitHubClient.getFileContent`) and `touchesExportedSymbol` (a best-effort regex near the issue's line — explicitly never authoritative, so it can only add a risk point)
+- `src/guards/dependency-scan.ts`: `scanDependencies` runs `npm outdated --json` and `npm audit --json` in every configured `dependencyRoots` entry of a checked-out target; `toDependencyIssue` turns a finding into a `SonarIssue`-shaped record (key prefixed `dep:`) so it flows through the same scoring and job pipeline; `bumpType` classifies patch/minor/major from two version strings
+- `GitHubClient.getFileContent` (new): reads one file's text at a ref, 404 → `undefined`, never a write
+- `GitClient.ensureDependencyCheckout` (new): a detached, read-only worktree of the base branch for the dependency scan, reusing the base clone's own safety scan and never a crew branch
+- `src/agents/real-scout.ts`: wires the pieces above from the running config; `src/commands/once.ts` + `npm run once -- --scout-only` prints the real queue as a table (key, rule, file, score, verdict, top reason)
+
+**Differences from Prompt 05**
+- The "group by file" rule is not duplicated in Scout: it already lives in `src/orchestrator/plan.ts` (Prompt 04), which defers a second same-file job to another night
+- A dependency finding with a known vulnerability (from `npm audit`) is typed `VULNERABILITY`, so it always needs a human exactly like a Sonar vulnerability — the prompt only named major version bumps explicitly, but an audit-flagged CVE reads as at least as risky as a flagged Sonar vulnerability
+- `FileMemoryStore`'s real lock is a symlink, which fails with `EPERM` outside Developer Mode on Windows (docs/VERIFIED.md, "g. Memory"); `LearningStore` takes an injectable `MemoryBackend` so tests never depend on that, and this machine has Developer Mode on (doctor confirms "symlinks can be created"), so the real queue run above used the real file store
+
+**Real queue** (`npm run once -- --scout-only`, software-discovery-tool, this session): 57 jobs — **19 queued, 38 need a human**. Every row carries a reason. Lowest-risk jobs first: 10 dependency patch/minor bumps at score −10 (`CODE_SMELL` with ≤10 min effort), then real Sonar `CODE_SMELL`/`BUG` issues at score 10–20 (mostly "no test file"), all `QUEUED`. `NEEDS_HUMAN` holds every Sonar `VULNERABILITY` (GitHub Actions, Docker, Python, JS rules), two `CRITICAL`/`BLOCKER` severity issues (score 50, still over the 40 threshold), 10 major dependency bumps, and several `npm audit`-flagged dependencies.
+
+**SonarQube issues:** target `software-discovery-tool`, read during this queue run; none worked on (Scout only, no Fixer yet).
+
+**Tests**
+- `lint`, `typecheck`: pass
+- New test files: `tests/risk.test.ts`, `tests/scout.test.ts`, `tests/learning.test.ts`, `tests/dependency-scan.test.ts`, `tests/repo-probe.test.ts`, `tests/claude-provider.test.ts`, `tests/scout-asker.test.ts`, plus additions to `tests/github.test.ts` (`getFileContent`), `tests/git.test.ts` (`ensureDependencyCheckout`) and `tests/cli.test.ts` (`once`)
+- `test:coverage`, run outside Tirion's own shell sandbox (git/tirion tests need it, docs/VERIFIED.md's Windows note): **375 tests, 35 files, all pass**. Lines 94.81 %, statements 92.97 %, functions 92.05 %, branches 87.38 %. Two process-killing tests and one worktree-kill test failed once under heavy concurrent load (an unrelated background coverage run competing for CPU/disk) and passed cleanly both alone and in the final full run — confirmed as environmental flakiness, not a regression
+- `npm run doctor`: 14 pass, 2 warn, 1 fail, 1 skip — same pre-existing `tirion headless` fail as Prompt 04 (`Build Provider profile "claude-plan" is not defined in the admitted settings`, a local Tirion config gap, unrelated to this prompt's code). All `software-discovery-tool` target checks pass
+
+**Not verified:** the LLM's borderline-question answer against a real Haiku call inside the real queue run above (the real `npm run once -- --scout-only` run found no issue in the 30–40 score band this time, so `askRuntimeBehaviourQuestion` was never actually invoked against the live target; it is covered by `tests/scout-asker.test.ts` and `tests/claude-provider.test.ts` against a real `claude -p` call, matching docs/VERIFIED.md's "Claude CLI as an Omega model provider" recipe). `LearningStore`'s `failedTwice`/skip-list signals against real accumulated history (no rule has failed twice yet in any real run). No commit or push was made.
+
 ## 2026-12-19 · Prompt 04: job model, durable runs, Orchestrator
 
 Only target: `Mansi2007275/software-discovery-tool`. Nothing was committed or pushed.
@@ -22,15 +55,17 @@ Only target: `Mansi2007275/software-discovery-tool`. Nothing was committed or pu
 
 **SonarQube issues:** crew repo: not analysed (nothing pushed since Prompt 03; CI still lacks the `SONAR_TOKEN` secret). Target: 30 open issues, none worked on.
 
+**Fixed in this session:** `tests/fixtures/crash-child.ts` had a literal `\n`-escaped string instead of real newlines (left over from an earlier generation), which ESLint's parser rejected. Rewrote it as a normal multi-line object literal; no behaviour changed, confirmed against `SonarIssue`'s real shape in `src/integrations/sonar.ts`.
+
 **Tests**
 - `lint`, `typecheck`: pass
-- `test:coverage`: 317 tests in 28 files pass. Lines 95.96 %, statements 94.58 %, functions 94.77 %, branches 90.01 %
+- `test:coverage`, run outside Tirion's own shell sandbox (its `sh.exe`/symlink block fails `git.test.ts` and `tirion.test.ts` inside it, exactly as docs/VERIFIED.md's Windows note describes; both pass cleanly run outside it): 317 tests in 28 files pass. Lines 95.96 %, statements 94.58 %, functions 94.77 %, branches 90.01 %. `src/index.ts` and `src/scripts/smoke-integrations.ts` are untested entrypoints (0 % each); every module under `src/pipeline`, `src/agents`, `src/orchestrator` (98.5 %+), `src/omega` and `src/logging` is at or near 100 %
 - A test kills a real child process in the middle of a step and checks that finished steps are not repeated
-- `npm run doctor`: 15 pass, 2 warn, 0 fail, 1 skip
+- `npm run doctor` (latest run, this session): 14 pass, 2 warn, 1 fail, 1 skip. The fail is `tirion headless`: `Build Provider profile "claude-plan" is not defined in the admitted settings` — a local Tirion provider-profile configuration gap on this machine, unrelated to Prompt 04's code (an earlier run the same day, with a different local Tirion config, had shown 15 pass, 0 fail). Warnings: the repo is inside OneDrive (sync can lock worktree files) and GitHub can't list the fine-grained token's scopes (checked by hand that it has no Administration). All `software-discovery-tool` target checks pass (repo readable, base branch, token write, SonarQube, safety scan, checkout, install, tests, cleanup)
 
 **Left behind:** the kill test's `state/` and `runs/2026-12-19/` folders are stub output, not a real night. Delete them before the real run (`runs/` is committed on purpose).
 
-**Not verified:** a real usage-limit pause (tested with a fake clock and a fake error only), the breaker against a real outage, and a Windows `SIGTERM` (Windows does not deliver it the way Linux does; `STOP` file and Ctrl+C are the reliable stops).
+**Not verified:** a real usage-limit pause (tested with a fake clock and a fake error only), the breaker against a real outage, a Windows `SIGTERM` (Windows does not deliver it the way Linux does; `STOP` file and Ctrl+C are the reliable stops), and fixing the local `claude-plan` Tirion provider-profile gap (outside this task's scope). No commit or push was made this session.
 
 ## 2026-12-18 · Prompt 03: integrations
 
