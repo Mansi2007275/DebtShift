@@ -51,6 +51,7 @@ describe("createTirion", () => {
       model: "claude-sonnet-5-5",
       sessionId: "sess_1",
       failure: "",
+      stderrTail: "",
     });
     const [request] = started;
     const value = (flag: string) => request?.args[request.args.indexOf(flag) + 1];

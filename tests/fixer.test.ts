@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { createFixerAgent, fixPrompt, type FixerDeps } from "../src/agents/fixer.js";
+import { ExternalServiceError } from "../src/errors.js";
+import type { LogInput } from "../src/logging/logger.js";
 import type { ChangedFile, GitClient, Worktree } from "../src/integrations/git.js";
 import type { GitHubClient, PullRequest } from "../src/integrations/github.js";
 import type { ProcessResult, RunProcess } from "../src/integrations/process.js";
@@ -43,7 +45,7 @@ function makeCreateDraftPrMock(impl: (input: { readonly branch: string; readonly
   return vi.fn(impl);
 }
 
-function world(options: { testOk?: boolean; tirionTouches?: boolean } = {}): World {
+function world(options: { testOk?: boolean; tirionTouches?: boolean; verifyRetestError?: boolean } = {}): World {
   const state = { changed: [] as ChangedFile[], diff: "", resetCalls: 0, pushCalls: 0 };
   const prs: PullRequest[] = [];
   const touches = options.tirionTouches ?? true;
@@ -62,6 +64,7 @@ function world(options: { testOk?: boolean; tirionTouches?: boolean } = {}): Wor
       model: "claude-sonnet-5-5",
       sessionId: "s1",
       failure: "",
+      stderrTail: "",
     };
     return Promise.resolve(run);
   });
@@ -70,6 +73,9 @@ function world(options: { testOk?: boolean; tirionTouches?: boolean } = {}): Wor
   let testCalls = 0;
   const run: RunProcess = vi.fn(() => {
     testCalls += 1;
+    if (options.verifyRetestError === true && testCalls > 1) {
+      return Promise.reject(new ExternalServiceError("process", "the program could not be started"));
+    }
     return Promise.resolve(testOk || testCalls > 1 ? ok() : ok({ exitCode: 1, stderr: "assertion failed" }));
   });
 
@@ -164,7 +170,7 @@ describe("createFixerAgent", () => {
     w.tirion.mockImplementationOnce(() => {
       w.git.changed = [{ path: ".env", status: "modified" }];
       w.git.diff = "+SECRET=1\n";
-      return Promise.resolve({ ok: true, exitCode: 0, summary: "s", durationMs: 1, timedOut: false, model: undefined, sessionId: undefined, failure: "" });
+      return Promise.resolve({ ok: true, exitCode: 0, summary: "s", durationMs: 1, timedOut: false, model: undefined, sessionId: undefined, failure: "", stderrTail: "" });
     });
     const f = fixture();
     const j = claimed("K1");
@@ -181,6 +187,52 @@ describe("createFixerAgent", () => {
     await expect(createFixerAgent(w.deps).handle(j, context(f))).rejects.toMatchObject({ code: "NO_CHANGES" });
   });
 
+  it("continues past the guard and test steps when Tirion exits non-zero but the worktree has changes", async () => {
+    const w = world();
+    w.tirion.mockImplementationOnce(() => {
+      w.git.changed = [{ path: "src/K1.js", status: "modified" }];
+      w.git.diff = "+fixed\n";
+      return Promise.resolve({
+        ok: false,
+        exitCode: 1,
+        summary: "Fixed the issue.",
+        durationMs: 1,
+        timedOut: false,
+        model: undefined,
+        sessionId: undefined,
+        failure: "exit 1: target's own baseline test failed",
+        stderrTail: "",
+      });
+    });
+    const f = fixture();
+    const j = claimed("K1");
+    await createFixerAgent(w.deps).handle(j, context(f));
+
+    expect(j.state).toBe("PR_DRAFT");
+    const warnEvent = f.events.find((e: LogInput) => e.event === "TIRION_FAILED_BUT_CHANGED");
+    expect(warnEvent?.reason).toBe("tirion_exit_nonzero_with_changes");
+  });
+
+  it("fails the job when Tirion exits non-zero and touches nothing", async () => {
+    const w = world({ tirionTouches: false });
+    w.tirion.mockImplementationOnce(() =>
+      Promise.resolve({
+        ok: false,
+        exitCode: 1,
+        summary: "",
+        durationMs: 1,
+        timedOut: false,
+        model: undefined,
+        sessionId: undefined,
+        failure: "tirion did not report success",
+        stderrTail: "",
+      }),
+    );
+    const f = fixture();
+    const j = claimed("K1");
+    await expect(createFixerAgent(w.deps).handle(j, context(f))).rejects.toMatchObject({ code: "EXTERNAL_SERVICE" });
+  });
+
   it("retries once on a failing test, then succeeds", async () => {
     const w = world({ testOk: false });
     const f = fixture();
@@ -188,6 +240,26 @@ describe("createFixerAgent", () => {
     await createFixerAgent(w.deps).handle(j, context(f));
     expect(j.state).toBe("PR_DRAFT");
     expect(w.tirion).toHaveBeenCalledTimes(2); // first fix, then the test-failure retry
+  });
+
+  it("records issueVerified=unknown and still opens the PR when the verify retry's test run errors", async () => {
+    const w = world({ verifyRetestError: true });
+    // Tirion's first fix touches only a test file, so verify_issue's "touched" check is false and it retries.
+    w.tirion.mockImplementationOnce(() => {
+      w.git.changed = [{ path: "src/K1.test.js", status: "modified" }];
+      w.git.diff = "+test\n";
+      return Promise.resolve({ ok: true, exitCode: 0, summary: "s", durationMs: 1, timedOut: false, model: undefined, sessionId: undefined, failure: "", stderrTail: "" });
+    });
+    const f = fixture();
+    const j = claimed("K1");
+    await createFixerAgent(w.deps).handle(j, context(f));
+
+    expect(j.state).toBe("PR_DRAFT");
+    expect(j.issueVerified).toBe("unknown");
+    expect(w.git.pushCalls).toBe(1);
+    const unknownEvent = f.events.find((e: LogInput) => e.event === "VERIFY_UNKNOWN");
+    expect(unknownEvent?.step).toBe("verify_issue");
+    expect(unknownEvent?.reason).toContain("process:");
   });
 
   it("is idempotent: a second call after the PR exists does not push or open another PR", async () => {

@@ -5,6 +5,7 @@ import { loadConfig, secretValues } from "../config/load.js";
 import { selectTargets } from "../doctor/target-checks.js";
 import { DebtShiftError } from "../errors.js";
 import { createIntegrations } from "../integrations/index.js";
+import { killPidTree } from "../integrations/process.js";
 import { callLogTo } from "../logging/call-log.js";
 import { createRunLogger } from "../logging/logger.js";
 import { createRedactor } from "../logging/redact.js";
@@ -64,6 +65,14 @@ export async function runNightCommand(options: NightOptions, deps: NightDeps): P
     });
     delete store.meta.endedAt;
     delete store.meta.stoppedBecause;
+    // A killed night can leave a Tirion child process alive on Windows (SIGKILL never reaches it), still holding
+    // the worktree it was fixing. Clear every saved one before any job resumes.
+    for (const existing of store.all()) {
+      if (existing.tirionPid === undefined) continue;
+      await killPidTree(existing.tirionPid);
+      delete existing.tirionPid;
+    }
+    store.save();
     logger.log({
       level: "INFO",
       agent: "run",

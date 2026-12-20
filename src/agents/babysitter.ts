@@ -1,6 +1,6 @@
 import type { Command, TestCommand } from "../config/schema.js";
-import { DebtShiftError, ExternalServiceError } from "../errors.js";
-import { runGuard, runInstall, runTestCommand } from "./fixer.js";
+import { DebtShiftError } from "../errors.js";
+import { killLeftoverTirionPid, requireTirionProgress, runGuard, runInstall, runTestCommand, runTirionTracked } from "./fixer.js";
 import type { DiffGuardLimits } from "../guards/diff-guard.js";
 import { testFileCandidates } from "../guards/repo-probe.js";
 import type { GitClient } from "../integrations/git.js";
@@ -111,13 +111,14 @@ function retryPrompt(issue: SonarIssue, summary: string, newIssues: readonly Son
     summary,
     "New SonarQube issues on this pull request:",
     rawList,
-    `Fix these without breaking the original change. After the fix run: ${testCmd}. Keep SonarQube checks passing.`,
+    `Fix these without breaking the original change. Do not run ${testCmd} or any other test command. DebtShift runs the tests itself and compares against a known baseline. Keep SonarQube checks passing.`,
     "Do not add NOSONAR or eslint-disable comments. Do not delete or skip tests.",
   ].join("\n");
 }
 
 /** Re-fetches the PR's fresh state, asks for a 3 line summary, gives Tirion that plus the raw issue list, then guard/test/commit/push. */
-async function retryFix(deps: BabysitterDeps, job: Job, now: () => string): Promise<{ readonly sha: string }> {
+async function retryFix(deps: BabysitterDeps, job: Job, context: WorkContext): Promise<{ readonly sha: string }> {
+  const now = () => context.now().toISOString();
   const prNumber = job.prNumber;
   const worktree = job.worktree;
   if (prNumber === undefined) throw new DebtShiftError("NO_PULL_REQUEST", "the job has no pull request to retry");
@@ -136,15 +137,23 @@ async function retryFix(deps: BabysitterDeps, job: Job, now: () => string): Prom
   const filePath = job.issue.filePath ?? job.issue.component;
   const allowedPaths = [filePath, ...testFileCandidates(filePath)];
 
-  // Same reason as the Fixer's tirion_fix: a kill mid-retry can leave a half-made edit behind.
+  // Same reason as the Fixer's tirion_fix: a kill mid-retry can leave a half-made edit behind, and on Windows
+  // Tirion's own child process can outlive us too (SIGKILL never reaches it).
+  await killLeftoverTirionPid(job, context);
   await deps.git.resetWorktree(job.key);
   advanceTo(job, "TESTING", now());
-  const retry = await deps.tirion({
-    worktree,
-    prompt: retryPrompt(job.issue, summary, newIssues, deps.testCommand),
-    timeoutMinutes: deps.limits.tirionTimeoutMinutes,
-  });
-  if (!retry.ok) throw new ExternalServiceError("tirion", retry.failure || "tirion's gate retry did not report success");
+  const retry = await runTirionTracked(
+    deps,
+    job,
+    context,
+    {
+      worktree,
+      prompt: retryPrompt(job.issue, summary, newIssues, deps.testCommand),
+      timeoutMinutes: deps.limits.tirionTimeoutMinutes,
+    },
+    "baby",
+  );
+  await requireTirionProgress(deps, worktree, job, context, retry, "baby", "tirion's gate retry did not report success");
 
   await runGuard(deps, worktree, job.key, allowedPaths);
   await runInstall(deps.run, worktree, deps.install);
@@ -175,7 +184,7 @@ export function createBabysitterAgent(deps: BabysitterDeps): WorkerAgent {
 
       for (;;) {
         if (job.state === "RETRYING") {
-          const retried = await context.runStep(job, "retry_fix", () => retryFix(deps, job, now));
+          const retried = await context.runStep(job, "retry_fix", () => retryFix(deps, job, context));
           job.attempts += 1;
           job.headSha = retried.sha;
           job.testedSha = retried.sha;

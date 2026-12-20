@@ -54,6 +54,9 @@ export interface Job {
   attempts: number;
   branch?: string;
   worktree?: string;
+  /** The PID of Tirion's own child process while tirion_fix/retry_fix is running. On Windows a SIGKILL of us
+   *  does not reach it, so it is saved here and killed on the next attempt or at startup before it is reused. */
+  tirionPid?: number;
   prNumber?: number;
   headSha?: string;
   testedSha?: string;

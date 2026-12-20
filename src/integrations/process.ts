@@ -17,6 +17,8 @@ export interface ProcessRequest {
   readonly timeoutMs: number;
   readonly stdin?: string;
   readonly maxOutputBytes?: number;
+  /** Called once the child has a pid, before the process is awaited, so a caller can persist it for recovery. */
+  readonly onSpawn?: (pid: number | undefined) => void;
 }
 
 export interface ProcessResult {
@@ -49,6 +51,44 @@ function killTree(child: ChildProcess): void {
   }
 }
 
+/** True if a process with this pid exists, even one we have no permission to signal. */
+export function isPidAlive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
+/**
+ * Kills a process tree by a bare pid, not a ChildProcess we started: used to clean up a child (Tirion on Windows)
+ * that survived its own parent's SIGKILL. A no-op, reported as already done, when nothing with that pid is alive.
+ */
+export function killPidTree(pid: number): Promise<{ readonly ok: boolean }> {
+  if (!isPidAlive(pid)) return Promise.resolve({ ok: true });
+  return new Promise((resolve) => {
+    if (process.platform === "win32") {
+      const taskkill = join(process.env["SystemRoot"] ?? String.raw`C:\Windows`, "System32", "taskkill.exe");
+      const killer = spawn(taskkill, ["/PID", String(pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+      killer.once("error", () => resolve({ ok: false }));
+      killer.once("exit", (code) => resolve({ ok: code === 0 }));
+      return;
+    }
+    try {
+      process.kill(-pid, "SIGKILL");
+      resolve({ ok: true });
+    } catch {
+      try {
+        process.kill(pid, "SIGKILL");
+        resolve({ ok: true });
+      } catch {
+        resolve({ ok: false });
+      }
+    }
+  });
+}
+
 /** Runs one program without a shell. On timeout, or when it prints too much, the whole process tree is killed. */
 export const runProcess: RunProcess = (request) =>
   new Promise((resolve, reject) => {
@@ -61,6 +101,7 @@ export const runProcess: RunProcess = (request) =>
       detached: process.platform !== "win32",
       windowsHide: true,
     });
+    request.onSpawn?.(child.pid);
     const stdout: Buffer[] = [];
     const stderr: Buffer[] = [];
     let bytes = 0;

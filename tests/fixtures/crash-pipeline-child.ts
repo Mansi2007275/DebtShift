@@ -127,7 +127,7 @@ async function tirion(request: TirionRequest): Promise<TirionRun> {
     await new Promise<never>(() => undefined);
   }
   writeFileSync(join(request.worktree, "a.js"), "one\nTWO\n");
-  return { ok: true, exitCode: 0, summary: "Fixed the issue.", durationMs: 1, timedOut: false, model: "m", sessionId: "s", failure: "" };
+  return { ok: true, exitCode: 0, summary: "Fixed the issue.", durationMs: 1, timedOut: false, model: "m", sessionId: "s", failure: "", stderrTail: "" };
 }
 
 const run = () => Promise.resolve({ exitCode: 0, stdout: "", stderr: "", timedOut: false, durationMs: 1 });

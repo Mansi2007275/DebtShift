@@ -29,6 +29,8 @@ export interface TirionRequest {
   readonly worktree: string;
   readonly prompt: string;
   readonly timeoutMinutes: number;
+  /** Called once Tirion's own child process has a pid, so a caller can persist it for crash recovery. */
+  readonly onPid?: (pid: number | undefined) => void;
 }
 
 export interface TirionRun {
@@ -44,6 +46,8 @@ export interface TirionRun {
   readonly sessionId: string | undefined;
   /** Why it failed, for the log. Empty on success. */
   readonly failure: string;
+  /** The last 300 characters of the raw stderr, for a failure log line. Present whether or not it succeeded. */
+  readonly stderrTail: string;
 }
 
 export type RunTirion = (request: TirionRequest) => Promise<TirionRun>;
@@ -80,7 +84,12 @@ const notOffered = () => Promise.reject(new GuardBlockedError("sandbox", "only c
  * Lets Omega supervise the run while our own code starts and stops the process. Omega's LocalSandbox ends only the
  * direct process on Windows, and Tirion's children would live on.
  */
-function processSandbox(run: RunProcess, cwd: string, onResult: (result: ProcessResult) => void): Sandbox {
+function processSandbox(
+  run: RunProcess,
+  cwd: string,
+  onResult: (result: ProcessResult) => void,
+  onSpawn?: (pid: number | undefined) => void,
+): Sandbox {
   return {
     mode: "local",
     run: async (command) => {
@@ -91,6 +100,7 @@ function processSandbox(run: RunProcess, cwd: string, onResult: (result: Process
         env: command.env ?? {},
         timeoutMs: command.timeoutMs ?? KILL_AFTER_EXTRA_MS,
         stdin: command.stdin ?? "",
+        ...(onSpawn === undefined ? {} : { onSpawn }),
       });
       onResult(result);
       const { stdout, stderr, timedOut } = result;
@@ -105,7 +115,7 @@ function processSandbox(run: RunProcess, cwd: string, onResult: (result: Process
 export function createTirion(options: TirionOptions): RunTirion {
   const { profile, model } = options;
 
-  const start = async ({ worktree, prompt, timeoutMinutes }: TirionRequest): Promise<ProcessResult> => {
+  const start = async ({ worktree, prompt, timeoutMinutes, onPid }: TirionRequest): Promise<ProcessResult> => {
     const seconds = Math.round(timeoutMinutes * 60);
     let result: ProcessResult | undefined;
     const supervised = await new CommandSubagentRunner().run({
@@ -117,7 +127,7 @@ export function createTirion(options: TirionOptions): RunTirion {
         env: cliEnv(),
         timeoutMs: seconds * 1000 + KILL_AFTER_EXTRA_MS,
       }),
-      sandbox: processSandbox(options.run, worktree, (r) => (result = r)),
+      sandbox: processSandbox(options.run, worktree, (r) => (result = r), onPid),
     });
     if (result === undefined) throw new ExternalServiceError("tirion", `did not start: ${supervised.stderr}`);
     return result;
@@ -153,6 +163,7 @@ export function createTirion(options: TirionOptions): RunTirion {
         model: result?.effective_model,
         sessionId: result?.session_id,
         failure: ok ? "" : why,
+        stderrTail: run.stderr.trim().slice(-300),
       };
     });
   };

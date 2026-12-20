@@ -72,6 +72,7 @@ function baseDeps(overrides: Partial<BabysitterDeps> = {}) {
       model: "claude-sonnet-5-5",
       sessionId: "s1",
       failure: "",
+      stderrTail: "",
     }),
   );
   const run: RunProcess = vi.fn(() => Promise.resolve(ok()));
@@ -178,6 +179,7 @@ describe("createBabysitterAgent", () => {
         model: "claude-sonnet-5-5",
         sessionId: "s1",
         failure: "",
+        stderrTail: "",
       }),
     );
     const git = {
@@ -199,6 +201,60 @@ describe("createBabysitterAgent", () => {
     expect(tirion).toHaveBeenCalledTimes(1);
     expect(j.attempts).toBe(1);
     expect(j.state).toBe("READY_FOR_HUMAN");
+  });
+
+  it("continues the gate retry when Tirion exits non-zero but the worktree has changes", async () => {
+    let headSha = "sha0";
+    const getPullRequest = vi.fn(() => Promise.resolve(pr(headSha)));
+    const github = {
+      getPullRequest,
+      listCheckRunsForSha: vi.fn(() => Promise.resolve([checkRun("success")])),
+      markReadyForReview: vi.fn(() => Promise.resolve()),
+      addLabels: vi.fn(() => Promise.resolve()),
+    } as unknown as GitHubClient;
+    const qualityGateForPullRequest = vi.fn(() =>
+      Promise.resolve(
+        headSha === "sha0"
+          ? gate({ status: "ERROR", analysedSha: "sha0", conditions: [{ metric: "new_bugs", status: "ERROR" }] })
+          : gate({ status: "OK", analysedSha: "sha1" }),
+      ),
+    );
+    const sonar = {
+      qualityGateForPullRequest,
+      issuesForPullRequest: vi.fn(() => Promise.resolve({ analysedSha: "sha0", issues: [] })),
+    } as unknown as SonarClient;
+    const tirion = vi.fn((): Promise<TirionRun> =>
+      Promise.resolve({
+        ok: false,
+        exitCode: 1,
+        summary: "",
+        durationMs: 1,
+        timedOut: false,
+        model: undefined,
+        sessionId: undefined,
+        failure: "exit 1: target's own baseline test failed",
+        stderrTail: "",
+      }),
+    );
+    const git = {
+      changedFiles: vi.fn((): Promise<ChangedFile[]> => Promise.resolve([{ path: "src/K1.js", status: "modified" }])),
+      diffText: vi.fn(() => Promise.resolve("+fixed\n")),
+      resetWorktree: vi.fn(() => Promise.resolve()),
+      commit: vi.fn(() => {
+        headSha = "sha1";
+        return Promise.resolve("sha1");
+      }),
+      headSha: vi.fn(() => Promise.resolve("sha1")),
+      push: vi.fn(() => Promise.resolve("pushed" as const)),
+    } as unknown as GitClient;
+    const w = baseDeps({ github, sonar, git, tirion });
+    const f = fixture();
+    const j = prDraftJob("K1");
+    await createBabysitterAgent(w.deps).handle(j, context(f));
+
+    expect(j.state).toBe("READY_FOR_HUMAN");
+    const warnEvent = f.events.find((e) => e.event === "TIRION_FAILED_BUT_CHANGED");
+    expect(warnEvent?.reason).toBe("tirion_exit_nonzero_with_changes");
   });
 
   it("gives up after maxRetries and skips with the failing gate conditions", async () => {
