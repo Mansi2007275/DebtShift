@@ -8,7 +8,8 @@ import { createIntegrations } from "../integrations/index.js";
 import { callLogTo } from "../logging/call-log.js";
 import { createRunLogger } from "../logging/logger.js";
 import { createRedactor } from "../logging/redact.js";
-import { createDurableRun, stepPosition } from "../omega/durable.js";
+import { stepLogEvent } from "../logging/step-events.js";
+import { createDurableRun } from "../omega/durable.js";
 import { Budget } from "../orchestrator/budget.js";
 import { CircuitBreakers } from "../orchestrator/breaker.js";
 import { acquireRunLock } from "../orchestrator/lock.js";
@@ -37,8 +38,6 @@ export function runDateOf(date: Date): { runDate: string; runId: string } {
   const runDate = `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
   return { runDate, runId: `r-${runDate.replaceAll("-", "")}` };
 }
-
-const BABYSITTER_STEPS = new Set(["gate_wait", "retry_fix", "finalize"]);
 
 /** `npm run night`. Agents are stubs until Prompts 05 to 07. Restarting it after a kill resumes the night. */
 export async function runNightCommand(options: NightOptions, deps: NightDeps): Promise<number> {
@@ -74,19 +73,14 @@ export async function runNightCommand(options: NightOptions, deps: NightDeps): P
     });
 
     const clients = createIntegrations(config, target, deps.rootDir, { log: callLogTo(logger, "orch", target.id) });
+    if (store.meta.sonarBefore === undefined) {
+      store.meta.sonarBefore = await clients.sonar.measures({ branch: target.baseBranch });
+      store.save();
+    }
     const durable = createDurableRun({
       store,
       journalPath: join(deps.rootDir, "state", runId, "journal.json"),
-      onEvent: ({ job, step, kind }) =>
-        logger.log({
-          level: kind === "failed" ? "WARN" : "INFO",
-          agent: BABYSITTER_STEPS.has(step) ? "baby" : "fixer",
-          event: kind === "start" ? "STEP" : `STEP_${kind.toUpperCase()}`,
-          jobKey: job.key,
-          step,
-          ...stepPosition(step),
-          data: { rule: job.issue.rule },
-        }),
+      onEvent: (event) => logger.log({ ...stepLogEvent(event), targetId: target.id }),
     });
 
     const reason = await runNight({

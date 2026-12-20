@@ -11,6 +11,7 @@ import { scoreIssue } from "../guards/risk.js";
 import { createIntegrations } from "../integrations/index.js";
 import { createRunLogger } from "../logging/logger.js";
 import { createRedactor } from "../logging/redact.js";
+import { stepLogEvent } from "../logging/step-events.js";
 import { LearningStore } from "../memory/learning.js";
 import { createDurableRun } from "../omega/durable.js";
 import { Budget } from "../orchestrator/budget.js";
@@ -114,7 +115,11 @@ async function runSingleIssue(options: OnceOptions & { readonly issue: string },
   } else {
     job = existing; // Resumes a job a previous `once --issue` run left unfinished (for example after a transient Tirion error).
   }
-  const durable = createDurableRun({ store, journalPath: join(deps.rootDir, "state", runId, "journal.json"), onEvent: () => undefined });
+  const durable = createDurableRun({
+    store,
+    journalPath: join(deps.rootDir, "state", runId, "journal.json"),
+    onEvent: (event) => log(stepLogEvent(event)),
+  });
   const budget = new Budget(store.meta, config.file.budget, () => store.save());
   const context: WorkContext = {
     runStep: (j, s, fn) => durable.runStep(j, s, fn),

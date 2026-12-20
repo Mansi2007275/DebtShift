@@ -11,6 +11,14 @@ const JobShape = z.looseObject({
   steps: z.array(z.looseObject({ name: z.string(), round: z.number().int() })),
 });
 
+const MeasuresShape = z.looseObject({
+  code_smells: z.number().optional(),
+  bugs: z.number().optional(),
+  vulnerabilities: z.number().optional(),
+  sqale_index: z.number().optional(),
+  coverage: z.number().optional(),
+});
+
 const RunFileSchema = z.looseObject({
   runId: z.string().min(1),
   targetId: z.string().min(1),
@@ -19,6 +27,8 @@ const RunFileSchema = z.looseObject({
   stoppedBecause: z.string().optional(),
   resumes: z.number().int().default(0),
   plan: z.array(z.string()).default([]),
+  /** The SonarQube measures of the base branch, read once when the run started. Never overwritten afterward. */
+  sonarBefore: MeasuresShape.optional(),
   budget: z
     .looseObject({
       modelUsd: z.number().default(0),
@@ -38,6 +48,13 @@ export interface RunMeta {
   resumes: number;
   /** Job keys in the order Scout and the plan chose. */
   plan: string[];
+  sonarBefore?: {
+    code_smells?: number | undefined;
+    bugs?: number | undefined;
+    vulnerabilities?: number | undefined;
+    sqale_index?: number | undefined;
+    coverage?: number | undefined;
+  };
   budget: { modelUsd: number; tirionMinutes: number; pausedMs: number };
 }
 

@@ -30,6 +30,9 @@ function project() {
   config["night"] = { gapMinutes: 0 };
   server.use(
     http.get("https://sonarcloud.io/api/issues/search", () => HttpResponse.json({ total: 1, issues: [issue] })),
+    http.get("https://sonarcloud.io/api/measures/component", () =>
+      HttpResponse.json({ component: { measures: [] } }),
+    ),
   );
   return writeProject(config);
 }

@@ -6,3 +6,4 @@ workspace/
 dist/
 STOP
 coverage/
+.ref_events.txt

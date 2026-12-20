@@ -15,6 +15,8 @@ async function run(...args: string[]) {
       once.push(options);
       return Promise.resolve(0);
     },
+    report: () => Promise.resolve(0),
+    plugTest: () => Promise.resolve(0),
     status: () => 0,
     doctor: (options) => {
       doctor.push(options);
@@ -30,12 +32,36 @@ async function run(...args: string[]) {
 }
 
 describe("cli", () => {
-  it.each([
-    ["report", "--date", "2026-12-20"],
-    ["plug-test", "--at-step", "tirion_fix"],
-    ["live"],
-  ])("%s says it is not built and exits 1", async (...args) => {
+  it.each([["live"]])("%s says it is not built and exits 1", async (...args) => {
     await expect(run(...args)).resolves.toMatchObject({ printed: [`${args[0]}: not built yet`], exitCode: 1 });
+  });
+
+  it("passes the plug-test options on", async () => {
+    const printed: string[] = [];
+    let exitCode: number | undefined;
+    const program = buildProgram({
+      night: () => Promise.resolve(0),
+      once: () => Promise.resolve(0),
+      report: () => Promise.resolve(0),
+      plugTest: (options) => {
+        printed.push(JSON.stringify(options));
+        return Promise.resolve(0);
+      },
+      status: () => 0,
+      doctor: () => Promise.resolve(0),
+      notBuilt: (name) => notBuilt(name, (text) => printed.push(text)),
+      setExitCode: (code) => {
+        exitCode = code;
+      },
+    });
+    await program.parseAsync(["plug-test", "--target", "t", "--at-step", "tirion_fix", "--issue", "K1"], { from: "user" });
+    expect(printed).toEqual([JSON.stringify({ target: "t", atStep: "tirion_fix", issue: "K1" })]);
+    expect(exitCode).toBe(0);
+  });
+
+  it("passes the report options on", async () => {
+    const result = await run("report", "--date", "2026-12-20", "--refresh-merged");
+    expect(result).toMatchObject({ exitCode: 0 });
   });
 
   it("passes the once options on", async () => {

@@ -213,6 +213,9 @@ export function createFixerAgent(deps: FixerDeps): WorkerAgent {
       let tirionSummary = "";
       advanceTo(job, "FIXING", now());
       const fixOutcome = await context.runStep(job, "tirion_fix", async () => {
+        // A kill mid-fix can leave an uncommitted, half-made edit in the worktree. A clean tree before every
+        // attempt, including the first (a no-op there), means Tirion never sees a previous attempt's debris.
+        await deps.git.resetWorktree(job.key);
         const run = await deps.tirion({
           worktree: worktree.path,
           prompt: fixPrompt(issue, rule, deps.limits, deps.testCommand),
@@ -301,4 +304,5 @@ export function createFixerAgent(deps: FixerDeps): WorkerAgent {
   };
 }
 
-export { runGuard };
+export { runGuard, runInstall, runTestCommand, tailOf };
+export type { TestOutcome };

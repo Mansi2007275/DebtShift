@@ -2,11 +2,15 @@ import { Command } from "commander";
 import type { DoctorOptions } from "./commands/doctor.js";
 import type { NightOptions } from "./commands/night.js";
 import type { OnceOptions } from "./commands/once.js";
+import type { PlugTestOptions } from "./commands/plug-test.js";
+import type { ReportOptions } from "./commands/report.js";
 
 export interface CliActions {
   doctor(options: DoctorOptions): Promise<number>;
   night(options: NightOptions): Promise<number>;
   once(options: OnceOptions): Promise<number>;
+  report(options: ReportOptions): Promise<number>;
+  plugTest(options: PlugTestOptions): Promise<number>;
   status(): number;
   notBuilt(name: string): number;
   setExitCode(code: number): void;
@@ -46,13 +50,17 @@ export function buildProgram(actions: CliActions): Command {
   program
     .command("report")
     .description("build the morning report")
+    .option("--target <id>", "target to work on")
     .option("--date <date>", "run date, YYYY-MM-DD")
-    .action(unbuilt("report"));
+    .option("--refresh-merged", "re-check which reported pull requests GitHub now says are merged")
+    .action(async (options: ReportOptions) => actions.setExitCode(await actions.report(options)));
   program
     .command("plug-test")
     .description("kill the crew and prove that it resumes")
+    .option("--target <id>", "target to run against")
     .option("--at-step <step>", "step to kill it at")
-    .action(unbuilt("plug-test"));
+    .option("--issue <key>", "SonarQube issue key; otherwise the first safe real issue")
+    .action(async (options: PlugTestOptions) => actions.setExitCode(await actions.plugTest(options)));
   program.command("live").description("serve live run data").action(unbuilt("live"));
   program
     .command("not-built <name>", { hidden: true })

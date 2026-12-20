@@ -169,7 +169,8 @@ describe("createFixerAgent", () => {
     const f = fixture();
     const j = claimed("K1");
     await expect(createFixerAgent(w.deps).handle(j, context(f))).rejects.toMatchObject({ code: "GUARD_BLOCKED" });
-    expect(w.git.resetCalls).toBe(1);
+    // Once before tirion_fix (always, a no-op here) and once when the guard blocks the protected path.
+    expect(w.git.resetCalls).toBe(2);
     expect(w.git.pushCalls).toBe(0);
   });
 
