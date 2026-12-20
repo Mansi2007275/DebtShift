@@ -249,7 +249,18 @@ describe("runNight", () => {
     });
     expect(await n.run()).toBe("signal");
     expect(discovered).toBe(3);
-    expect(decisions(n.f.events)).toContain("wait:queue_empty");
+    expect(decisions(n.f.events)).toContain("idle:queue_empty");
+  });
+
+  it("skips dep: jobs instead of running them", async () => {
+    const depJob = job("dep:x:package.json:left-pad");
+    const n = night({}, [depJob]);
+    await n.run();
+    expect(n.f.store.get(depJob.key)).toMatchObject({ state: "SKIPPED", skipReason: "dep_jobs_disabled" });
+    expect(n.f.events.find((e) => e.event === "SKIP")).toMatchObject({
+      jobKey: depJob.key,
+      reason: "dep_jobs_disabled",
+    });
   });
 
   it("writes a heartbeat with what is running", async () => {

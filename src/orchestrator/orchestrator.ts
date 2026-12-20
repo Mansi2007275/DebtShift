@@ -9,6 +9,7 @@ import {
 } from "../errors.js";
 import type { LogInput } from "../logging/logger.js";
 import { stepPosition, type DurableRun } from "../omega/durable.js";
+import { isDependencyIssue } from "../guards/dependency-scan.js";
 import { FINAL_STATES, resumeStep, skipJob, type Job } from "../pipeline/job.js";
 import type { JobStore } from "../pipeline/store.js";
 import type { Budget } from "./budget.js";
@@ -205,8 +206,16 @@ export async function runNight(deps: NightDeps): Promise<string> {
         }
         const untilRefill = config.night.refillEveryMinutes * 60_000 - (now().getTime() - (lastRefill ?? 0));
         const untilEnd = endsAt({ startedAt, timeBoxHours: config.night.timeBoxHours }) - now().getTime();
-        orch("wait", "queue_empty", { waitMs: Math.max(0, Math.min(untilRefill, untilEnd)) });
+        orch("idle", "queue_empty", { waitMs: Math.max(0, Math.min(untilRefill, untilEnd)) });
         await sleepUnlessStopped(Math.max(1_000, Math.min(untilRefill, untilEnd)), () => stop.check(), sleep);
+        continue;
+      }
+
+      // Dependency-update jobs are untested end to end; skip them rather than let Tirion touch them.
+      if (isDependencyIssue(claim.job.issue)) {
+        skipJob(claim.job, "dep_jobs_disabled", now().toISOString());
+        store.save();
+        log({ level: "WARN", agent: "orch", event: "SKIP", jobKey: claim.job.key, reason: "dep_jobs_disabled" });
         continue;
       }
 
