@@ -45,7 +45,7 @@ describe("night and status", { timeout: 30_000 }, () => {
   it("runs the stub crew over a real issue, writes the logs, and a second start finds nothing left to do", async () => {
     const rootDir = project();
     const out: string[] = [];
-    const options = { stubLimit: 1, stubStepSeconds: 0, exitWhenIdle: true };
+    const options = { stub: true, stubLimit: 1, stubStepSeconds: 0, exitWhenIdle: true };
     expect(await runNightCommand(options, { rootDir, out: (t) => out.push(t) })).toBe(0);
     expect(out[0]).toMatch(/^night r-\d{8} ended: queue_empty; 1 of 1 jobs finished$/);
 
@@ -87,14 +87,14 @@ describe("night and status", { timeout: 30_000 }, () => {
     const rootDir = project();
     const { acquireRunLock } = await import("../src/orchestrator/lock.js");
     const lock = acquireRunLock(join(rootDir, "state", "night.lock"), process.ppid);
-    await expect(runNightCommand({ exitWhenIdle: true }, { rootDir, out: () => undefined })).rejects.toThrow(
+    await expect(runNightCommand({ stub: true, exitWhenIdle: true }, { rootDir, out: () => undefined })).rejects.toThrow(
       /already working/,
     );
     lock.release();
   });
 
   it("refuses a target that is unknown", async () => {
-    await expect(runNightCommand({ target: "nope" }, { rootDir: project(), out: () => undefined })).rejects.toThrow(
+    await expect(runNightCommand({ stub: true, target: "nope" }, { rootDir: project(), out: () => undefined })).rejects.toThrow(
       /no target with id nope/,
     );
   });

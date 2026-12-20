@@ -30,8 +30,9 @@ export function buildProgram(actions: CliActions): Command {
 
   program
     .command("night")
-    .description("run the crew for one night (agents are stubs for now); run it again after a kill to resume")
+    .description("run the crew for one night with the real agents; run it again after a kill to resume")
     .option("--target <id>", "target to work on")
+    .option("--stub", "run the stub Scout and worker instead of the real crew; for tests")
     .option("--stub-limit <n>", "the stub Scout takes at most this many real issues", (v) => Number.parseInt(v, 10))
     .option("--stub-step-seconds <n>", "seconds each stub step takes", Number)
     .option("--exit-when-idle", "end the night when the queue is empty")

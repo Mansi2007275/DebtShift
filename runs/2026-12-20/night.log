@@ -56,3 +56,33 @@
 2026-12-20T12:20:04+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H9h3oUmtaqyOzQt step=push (8/12) rule=javascript:S8786
 2026-12-20T12:20:04+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H9h3oUmtaqyOzQt step=open_draft_pr (9/12) rule=javascript:S8786
 2026-12-20T12:20:07+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H9h3oUmtaqyOzQt step=open_draft_pr (9/12) rule=javascript:S8786
+2026-12-20T12:34:57+05:30 INFO  run   START target=software-discovery-tool run=r-20261220 resumed=false afterCrash=false timeBoxHours=7
+2026-12-20T12:34:58+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=measures/component attempt=1 durationMs=509 ok=true
+2026-12-20T12:34:58+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=issues/search attempt=1 durationMs=358 ok=true
+2026-12-20T12:34:58+05:30 INFO  orch  ORCH target=software-discovery-tool decision=refill found=3 added=3 queued=1 reason=scout
+2026-12-20T12:34:58+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=claim (1/12) rule=javascript:S2871
+2026-12-20T12:34:59+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=claim (1/12) rule=javascript:S2871
+2026-12-20T12:34:59+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=worktree (2/12) rule=javascript:S2871
+2026-12-20T12:35:00+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=worktree (2/12) rule=javascript:S2871
+2026-12-20T12:35:00+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=tirion_fix (3/12) rule=javascript:S2871
+2026-12-20T12:35:01+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=tirion_fix (3/12) rule=javascript:S2871
+2026-12-20T12:35:01+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=guard (4/12) rule=javascript:S2871
+2026-12-20T12:35:02+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=guard (4/12) rule=javascript:S2871
+2026-12-20T12:35:02+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=test (5/12) rule=javascript:S2871
+2026-12-20T12:35:03+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=test (5/12) rule=javascript:S2871
+2026-12-20T12:35:03+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=verify_issue (6/12) rule=javascript:S2871
+2026-12-20T12:35:04+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=verify_issue (6/12) rule=javascript:S2871
+2026-12-20T12:35:04+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=commit (7/12) rule=javascript:S2871
+2026-12-20T12:35:05+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=commit (7/12) rule=javascript:S2871
+2026-12-20T12:35:05+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=push (8/12) rule=javascript:S2871
+2026-12-20T12:35:06+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=push (8/12) rule=javascript:S2871
+2026-12-20T12:35:06+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=open_draft_pr (9/12) rule=javascript:S2871
+2026-12-20T12:35:08+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=open_draft_pr (9/12) rule=javascript:S2871
+2026-12-20T12:35:08+05:30 INFO  baby  STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=gate_wait (10/12) rule=javascript:S2871
+2026-12-20T12:35:09+05:30 INFO  baby  STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=gate_wait (10/12) rule=javascript:S2871
+2026-12-20T12:35:09+05:30 INFO  baby  STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=finalize (12/12) rule=javascript:S2871
+2026-12-20T12:35:10+05:30 INFO  baby  STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj step=finalize (12/12) rule=javascript:S2871
+2026-12-20T12:35:10+05:30 INFO  orch  ORCH target=software-discovery-tool decision=idle waitMs=1187862 reason=queue_empty
+2026-12-20T12:39:58+05:30 INFO  orch  HEARTBEAT target=software-discovery-tool state=idle queue=2 modelUsd=0 tirionMinutes=0
+2026-12-20T12:42:44+05:30 INFO  orch  ORCH target=software-discovery-tool decision=stop reason=signal
+2026-12-20T12:42:44+05:30 INFO  run   END target=software-discovery-tool finished=1 reason=signal

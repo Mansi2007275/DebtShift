@@ -10,6 +10,7 @@ import type { SonarClient } from "../integrations/sonar.js";
 import type { LogInput } from "../logging/logger.js";
 import { LearningStore } from "../memory/learning.js";
 import { createRuntimeBehaviourAsker } from "../omega/scout-asker.js";
+import type { Job } from "../pipeline/job.js";
 import { createScoutAgent } from "./scout.js";
 import type { ScoutAgent } from "./types.js";
 
@@ -48,7 +49,7 @@ export function createRealScoutAgent(options: RealScoutOptions): ScoutAgent {
         }
       : undefined;
 
-  return createScoutAgent({
+  const base = createScoutAgent({
     sonar: clients.sonar,
     targetId: target.id,
     riskThreshold: config.file.limits.riskThreshold,
@@ -59,4 +60,30 @@ export function createRealScoutAgent(options: RealScoutOptions): ScoutAgent {
     now: options.now,
     log: options.log,
   });
+
+  // A job whose branch already has an open PR (debtshift/<issueKey>) is already on its way through the crew or
+  // waiting on a human; Scout never queues or flags it again.
+  const alreadyHasOpenPullRequest = async (job: Job): Promise<boolean> =>
+    (await clients.github.findOpenPullRequestForBranch(`${config.file.branchPrefix}${job.key}`)) !== undefined;
+
+  return {
+    async discover(): Promise<Job[]> {
+      const jobs = await base.discover();
+      const kept: Job[] = [];
+      for (const job of jobs) {
+        if (await alreadyHasOpenPullRequest(job)) {
+          options.log({
+            level: "INFO",
+            agent: "scout",
+            event: "SCOUT",
+            jobKey: job.key,
+            data: { verdict: "dropped", reason: "an open debtshift pull request already exists for this issue" },
+          });
+          continue;
+        }
+        kept.push(job);
+      }
+      return kept;
+    },
+  };
 }

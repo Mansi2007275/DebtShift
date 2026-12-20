@@ -25,7 +25,7 @@ export interface ReportDeps {
 
 const ZERO_MEASURES = {};
 
-function readEvents(runsDir: string, date: string): LogEvent[] {
+export function readEvents(runsDir: string, date: string): LogEvent[] {
   const path = join(runsDir, date, "events.jsonl");
   if (!existsSync(path)) return [];
   const lines = readFileSync(path, "utf8").split("\n").filter((line) => line.trim() !== "");
