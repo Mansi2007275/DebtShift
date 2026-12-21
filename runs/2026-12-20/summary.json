@@ -3,36 +3,38 @@
   "run": {
     "id": "r-20261220",
     "target": "Mansi2007275/software-discovery-tool",
-    "startedAt": "2026-12-20T07:35:02.187Z",
-    "endedAt": "2026-12-20T16:06:53.353Z",
-    "unattendedMs": 30711166,
+    "startedAt": "2026-12-20T18:08:48.034Z",
+    "endedAt": "2026-12-21T01:04:29.809Z",
+    "unattendedMs": 24941775,
     "resumes": [],
-    "heartbeats": 54,
-    "stoppedBecause": "timebox_over"
+    "heartbeats": 62,
+    "stoppedBecause": "timebox_closing"
   },
   "kpis": {
-    "readyPrs": 0,
+    "readyPrs": 1,
     "fixedOnRetry": 0,
-    "skipped": 17,
-    "needsHuman": 38,
-    "guardBlocked": 0
+    "skipped": 6,
+    "needsHuman": 39,
+    "guardBlocked": 1
   },
   "sonar": {
     "before": {
       "code_smells": 8,
       "bugs": 5,
-      "vulnerabilities": 17,
-      "sqale_index": 73
+      "vulnerabilities": 18,
+      "sqale_index": 73,
+      "coverage": 0
     },
     "after": {
       "code_smells": 8,
       "bugs": 5,
-      "vulnerabilities": 17,
-      "sqale_index": 73
+      "vulnerabilities": 18,
+      "sqale_index": 73,
+      "coverage": 0
     }
   },
   "debt": {
-    "proposedMinutes": 0,
+    "proposedMinutes": 2,
     "actualMergedMinutes": 0,
     "mergedPrs": 0
   },
@@ -47,20 +49,20 @@
   },
   "agents": {
     "scout": {
-      "jobs": 55,
+      "jobs": 52,
       "activeMs": 0,
       "llmCalls": 0,
       "modelUsd": 0
     },
     "fixer": {
-      "jobs": 7,
-      "activeMs": 425015,
+      "jobs": 3,
+      "activeMs": 23024465,
       "llmCalls": 0,
       "modelUsd": 0
     },
     "baby": {
-      "jobs": 4,
-      "activeMs": 4894751,
+      "jobs": 1,
+      "activeMs": 127572,
       "llmCalls": 0,
       "modelUsd": 0
     },
@@ -201,6 +203,31 @@
       "at": "2026-12-20T21:36:53+05:30",
       "decision": "skip_new_jobs",
       "reason": "timebox_over"
+    },
+    {
+      "at": "2026-12-20T23:48:33+05:30",
+      "decision": "refill",
+      "reason": "scout"
+    },
+    {
+      "at": "2026-12-20T23:49:45+05:30",
+      "decision": "wait",
+      "reason": "gap_between_jobs"
+    },
+    {
+      "at": "2026-12-21T00:03:06+05:30",
+      "decision": "refill",
+      "reason": "scout"
+    },
+    {
+      "at": "2026-12-21T00:03:06+05:30",
+      "decision": "wait",
+      "reason": "gap_between_jobs"
+    },
+    {
+      "at": "2026-12-21T06:34:29+05:30",
+      "decision": "skip_new_jobs",
+      "reason": "timebox_closing"
     }
   ],
   "jobs": [
@@ -218,8 +245,8 @@
       "merged": false,
       "skipReason": "dep_jobs_disabled",
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:41.759Z"
+      "createdAt": "2026-12-20T18:18:09.749Z",
+      "updatedAt": "2026-12-20T18:18:33.142Z"
     },
     {
       "key": "dep:software-discovery-tool:backend/package.json:supertest",
@@ -235,8 +262,8 @@
       "merged": false,
       "skipReason": "dep_jobs_disabled",
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T08:30:45.552Z"
+      "createdAt": "2026-12-20T18:18:09.749Z",
+      "updatedAt": "2026-12-20T18:40:29.925Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:react-slick",
@@ -252,8 +279,8 @@
       "merged": false,
       "skipReason": "dep_jobs_disabled",
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:41.775Z"
+      "createdAt": "2026-12-20T18:18:09.749Z",
+      "updatedAt": "2026-12-20T18:18:33.174Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:@emotion/react",
@@ -269,14 +296,14 @@
       "merged": false,
       "skipReason": "dep_jobs_disabled",
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T08:30:45.572Z"
+      "createdAt": "2026-12-20T18:18:09.749Z",
+      "updatedAt": "2026-12-20T18:40:29.946Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:@emotion/styled",
       "rule": "npm:outdated:@emotion/styled",
       "file": "react-frontend/package.json",
-      "state": "SKIPPED",
+      "state": "QUEUED",
       "attempts": 0,
       "riskScore": -10,
       "riskReasons": [
@@ -284,16 +311,15 @@
       ],
       "effortMinutes": 10,
       "merged": false,
-      "skipReason": "dep_jobs_disabled",
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T09:12:45.708Z"
+      "createdAt": "2026-12-20T18:18:09.749Z",
+      "updatedAt": "2026-12-20T18:18:09.749Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:@vitejs/plugin-react",
       "rule": "npm:outdated:@vitejs/plugin-react",
       "file": "react-frontend/package.json",
-      "state": "SKIPPED",
+      "state": "QUEUED",
       "attempts": 0,
       "riskScore": -10,
       "riskReasons": [
@@ -301,16 +327,15 @@
       ],
       "effortMinutes": 10,
       "merged": false,
-      "skipReason": "dep_jobs_disabled",
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T09:44:44.233Z"
+      "createdAt": "2026-12-20T18:18:09.749Z",
+      "updatedAt": "2026-12-20T18:18:09.749Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:prop-types",
       "rule": "npm:outdated:prop-types",
       "file": "react-frontend/package.json",
-      "state": "SKIPPED",
+      "state": "QUEUED",
       "attempts": 0,
       "riskScore": -10,
       "riskReasons": [
@@ -318,16 +343,15 @@
       ],
       "effortMinutes": 10,
       "merged": false,
-      "skipReason": "dep_jobs_disabled",
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T10:16:39.007Z"
+      "createdAt": "2026-12-20T18:18:09.749Z",
+      "updatedAt": "2026-12-20T18:18:09.749Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:react-alice-carousel",
       "rule": "npm:outdated:react-alice-carousel",
       "file": "react-frontend/package.json",
-      "state": "SKIPPED",
+      "state": "QUEUED",
       "attempts": 0,
       "riskScore": -10,
       "riskReasons": [
@@ -335,16 +359,15 @@
       ],
       "effortMinutes": 10,
       "merged": false,
-      "skipReason": "dep_jobs_disabled",
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T10:28:51.576Z"
+      "createdAt": "2026-12-20T18:18:09.749Z",
+      "updatedAt": "2026-12-20T18:18:09.749Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:react-icons",
       "rule": "npm:outdated:react-icons",
       "file": "react-frontend/package.json",
-      "state": "SKIPPED",
+      "state": "QUEUED",
       "attempts": 0,
       "riskScore": -10,
       "riskReasons": [
@@ -352,16 +375,15 @@
       ],
       "effortMinutes": 10,
       "merged": false,
-      "skipReason": "dep_jobs_disabled",
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T10:50:27.494Z"
+      "createdAt": "2026-12-20T18:18:09.749Z",
+      "updatedAt": "2026-12-20T18:18:09.749Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:react-paginate",
       "rule": "npm:outdated:react-paginate",
       "file": "react-frontend/package.json",
-      "state": "SKIPPED",
+      "state": "QUEUED",
       "attempts": 0,
       "riskScore": -10,
       "riskReasons": [
@@ -369,10 +391,9 @@
       ],
       "effortMinutes": 10,
       "merged": false,
-      "skipReason": "dep_jobs_disabled",
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T11:11:53.937Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H8E3oUmtaqyOzQl",
@@ -387,22 +408,53 @@
       ],
       "effortMinutes": 2,
       "merged": false,
-      "skipReason": "unexpected_error",
+      "skipReason": "service_error:process",
       "steps": [
         {
           "name": "claim",
           "round": 0,
-          "startedAt": "2026-12-20T07:37:41.793Z"
+          "startedAt": "2026-12-20T18:18:33.220Z",
+          "endedAt": "2026-12-20T18:18:33.898Z",
+          "outcome": "ok"
+        },
+        {
+          "name": "worktree",
+          "round": 0,
+          "startedAt": "2026-12-20T18:18:33.915Z",
+          "endedAt": "2026-12-20T18:18:37.506Z",
+          "outcome": "ok"
+        },
+        {
+          "name": "tirion_fix",
+          "round": 0,
+          "startedAt": "2026-12-20T18:18:37.529Z",
+          "endedAt": "2026-12-20T18:19:19.048Z",
+          "outcome": "ok"
+        },
+        {
+          "name": "guard",
+          "round": 0,
+          "startedAt": "2026-12-20T18:19:19.059Z",
+          "endedAt": "2026-12-20T18:19:20.415Z",
+          "outcome": "ok"
+        },
+        {
+          "name": "test",
+          "round": 0,
+          "startedAt": "2026-12-20T18:19:20.425Z",
+          "endedAt": "2026-12-20T18:19:45.009Z",
+          "outcome": "failed",
+          "error": "EPERM: operation not permitted, rename 'C:\\Users\\yadav\\OneDrive\\Desktop\\DeftShift\\state\\r-20261220\\journal.json.lock.19908.23c9a3db-9794-4f4c-b531-41ff7af85d33.stage' -> 'C:\\Users\\yadav\\OneDrive\\Deskt"
         }
       ],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:41.828Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:19:45.028Z"
     },
     {
       "key": "AaKE7H8E3oUmtaqyOzQm",
       "rule": "javascript:S7773",
       "file": "backend/index.js",
-      "state": "SKIPPED",
+      "state": "READY_FOR_HUMAN",
       "attempts": 0,
       "riskScore": 10,
       "riskReasons": [
@@ -410,222 +462,91 @@
         "A code smell with 10 minutes or less of effort (-10)"
       ],
       "effortMinutes": 2,
-      "merged": false,
-      "skipReason": "unexpected_error",
-      "steps": [
-        {
-          "name": "claim",
-          "round": 0,
-          "startedAt": "2026-12-20T08:30:45.594Z",
-          "endedAt": "2026-12-20T08:30:46.134Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "worktree",
-          "round": 0,
-          "startedAt": "2026-12-20T08:30:46.147Z",
-          "endedAt": "2026-12-20T08:30:49.097Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "tirion_fix",
-          "round": 0,
-          "startedAt": "2026-12-20T08:30:49.109Z",
-          "endedAt": "2026-12-20T08:31:10.162Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "guard",
-          "round": 0,
-          "startedAt": "2026-12-20T08:31:10.168Z"
-        }
-      ],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T08:31:10.173Z"
-    },
-    {
-      "key": "AaKE7H8E3oUmtaqyOzQn",
-      "rule": "javascript:S7773",
-      "file": "backend/index.js",
-      "state": "SKIPPED",
-      "attempts": 0,
-      "riskScore": 10,
-      "riskReasons": [
-        "No test file covers backend/index.js (+20)",
-        "A code smell with 10 minutes or less of effort (-10)"
-      ],
-      "effortMinutes": 2,
-      "prNumber": 5,
-      "prUrl": "https://github.com/Mansi2007275/software-discovery-tool/pull/5",
+      "prNumber": 7,
+      "prUrl": "https://github.com/Mansi2007275/software-discovery-tool/pull/7",
       "merged": false,
       "issueVerified": "fixed",
-      "skipReason": "gate_timeout",
       "steps": [
         {
           "name": "claim",
           "round": 0,
-          "startedAt": "2026-12-20T09:12:45.732Z",
-          "endedAt": "2026-12-20T09:12:45.922Z",
+          "startedAt": "2026-12-20T18:40:29.963Z",
+          "endedAt": "2026-12-20T18:40:30.061Z",
           "outcome": "ok"
         },
         {
           "name": "worktree",
           "round": 0,
-          "startedAt": "2026-12-20T09:12:45.964Z",
-          "endedAt": "2026-12-20T09:12:49.820Z",
+          "startedAt": "2026-12-20T18:40:30.075Z",
+          "endedAt": "2026-12-20T18:40:41.301Z",
           "outcome": "ok"
         },
         {
           "name": "tirion_fix",
           "round": 0,
-          "startedAt": "2026-12-20T09:12:49.835Z",
-          "endedAt": "2026-12-20T09:13:28.633Z",
+          "startedAt": "2026-12-20T18:40:41.313Z",
+          "endedAt": "2026-12-20T18:41:13.591Z",
           "outcome": "ok"
         },
         {
           "name": "guard",
           "round": 0,
-          "startedAt": "2026-12-20T09:13:28.646Z",
-          "endedAt": "2026-12-20T09:13:30.031Z",
+          "startedAt": "2026-12-20T18:41:13.603Z",
+          "endedAt": "2026-12-20T18:41:16.004Z",
           "outcome": "ok"
         },
         {
           "name": "test",
           "round": 0,
-          "startedAt": "2026-12-20T09:13:30.042Z",
-          "endedAt": "2026-12-20T09:14:07.370Z",
+          "startedAt": "2026-12-20T18:41:16.014Z",
+          "endedAt": "2026-12-21T01:02:08.571Z",
           "outcome": "ok"
         },
         {
           "name": "verify_issue",
           "round": 0,
-          "startedAt": "2026-12-20T09:14:07.384Z",
-          "endedAt": "2026-12-20T09:14:08.362Z",
+          "startedAt": "2026-12-21T01:02:08.582Z",
+          "endedAt": "2026-12-21T01:02:10.116Z",
           "outcome": "ok"
         },
         {
           "name": "commit",
           "round": 0,
-          "startedAt": "2026-12-20T09:14:08.381Z",
-          "endedAt": "2026-12-20T09:14:10.011Z",
+          "startedAt": "2026-12-21T01:02:10.125Z",
+          "endedAt": "2026-12-21T01:02:12.144Z",
           "outcome": "ok"
         },
         {
           "name": "push",
           "round": 0,
-          "startedAt": "2026-12-20T09:14:10.033Z",
-          "endedAt": "2026-12-20T09:14:14.669Z",
+          "startedAt": "2026-12-21T01:02:12.155Z",
+          "endedAt": "2026-12-21T01:02:18.695Z",
           "outcome": "ok"
         },
         {
           "name": "open_draft_pr",
           "round": 0,
-          "startedAt": "2026-12-20T09:14:14.681Z",
-          "endedAt": "2026-12-20T09:14:17.517Z",
+          "startedAt": "2026-12-21T01:02:18.706Z",
+          "endedAt": "2026-12-21T01:02:22.176Z",
           "outcome": "ok"
         },
         {
           "name": "gate_wait",
           "round": 0,
-          "startedAt": "2026-12-20T09:14:17.528Z",
-          "endedAt": "2026-12-20T09:34:42.552Z",
+          "startedAt": "2026-12-21T01:02:22.193Z",
+          "endedAt": "2026-12-21T01:04:27.481Z",
+          "outcome": "ok"
+        },
+        {
+          "name": "finalize",
+          "round": 0,
+          "startedAt": "2026-12-21T01:04:27.501Z",
+          "endedAt": "2026-12-21T01:04:29.785Z",
           "outcome": "ok"
         }
       ],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T09:34:42.572Z"
-    },
-    {
-      "key": "AaKE7H8E3oUmtaqyOzQo",
-      "rule": "javascript:S7773",
-      "file": "backend/index.js",
-      "state": "SKIPPED",
-      "attempts": 0,
-      "riskScore": 10,
-      "riskReasons": [
-        "No test file covers backend/index.js (+20)",
-        "A code smell with 10 minutes or less of effort (-10)"
-      ],
-      "effortMinutes": 2,
-      "prNumber": 6,
-      "prUrl": "https://github.com/Mansi2007275/software-discovery-tool/pull/6",
-      "merged": false,
-      "issueVerified": "fixed",
-      "skipReason": "gate_timeout",
-      "steps": [
-        {
-          "name": "claim",
-          "round": 0,
-          "startedAt": "2026-12-20T09:44:44.257Z",
-          "endedAt": "2026-12-20T09:44:44.343Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "worktree",
-          "round": 0,
-          "startedAt": "2026-12-20T09:44:44.356Z",
-          "endedAt": "2026-12-20T09:44:48.120Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "tirion_fix",
-          "round": 0,
-          "startedAt": "2026-12-20T09:44:48.133Z",
-          "endedAt": "2026-12-20T09:45:23.185Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "guard",
-          "round": 0,
-          "startedAt": "2026-12-20T09:45:23.200Z",
-          "endedAt": "2026-12-20T09:45:24.527Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "test",
-          "round": 0,
-          "startedAt": "2026-12-20T09:45:24.539Z",
-          "endedAt": "2026-12-20T09:46:01.036Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "verify_issue",
-          "round": 0,
-          "startedAt": "2026-12-20T09:46:01.054Z",
-          "endedAt": "2026-12-20T09:46:01.850Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "commit",
-          "round": 0,
-          "startedAt": "2026-12-20T09:46:01.864Z",
-          "endedAt": "2026-12-20T09:46:03.434Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "push",
-          "round": 0,
-          "startedAt": "2026-12-20T09:46:03.449Z",
-          "endedAt": "2026-12-20T09:46:08.225Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "open_draft_pr",
-          "round": 0,
-          "startedAt": "2026-12-20T09:46:08.237Z",
-          "endedAt": "2026-12-20T09:46:10.880Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "gate_wait",
-          "round": 0,
-          "startedAt": "2026-12-20T09:46:10.894Z",
-          "endedAt": "2026-12-20T10:06:36.990Z",
-          "outcome": "ok"
-        }
-      ],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T10:06:37.012Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-21T01:04:29.797Z"
     },
     {
       "key": "AaKE7H-93oUmtaqyOzQ4",
@@ -639,244 +560,56 @@
       ],
       "effortMinutes": 5,
       "merged": false,
-      "issueVerified": "fixed",
-      "skipReason": "service_error:process",
+      "skipReason": "guard:out_of_scope",
       "steps": [
         {
           "name": "claim",
           "round": 0,
-          "startedAt": "2026-12-20T07:47:44.403Z",
-          "endedAt": "2026-12-20T07:47:45.025Z",
+          "startedAt": "2026-12-20T18:29:47.474Z",
+          "endedAt": "2026-12-20T18:29:48.365Z",
           "outcome": "ok"
         },
         {
           "name": "worktree",
           "round": 0,
-          "startedAt": "2026-12-20T07:47:45.039Z",
-          "endedAt": "2026-12-20T07:47:48.002Z",
+          "startedAt": "2026-12-20T18:29:48.379Z",
+          "endedAt": "2026-12-20T18:29:58.542Z",
           "outcome": "ok"
         },
         {
           "name": "tirion_fix",
           "round": 0,
-          "startedAt": "2026-12-20T07:47:48.007Z",
-          "endedAt": "2026-12-20T07:48:16.899Z",
+          "startedAt": "2026-12-20T18:29:58.549Z",
+          "endedAt": "2026-12-20T18:30:26.341Z",
           "outcome": "ok"
         },
         {
           "name": "guard",
           "round": 0,
-          "startedAt": "2026-12-20T07:48:16.909Z",
-          "endedAt": "2026-12-20T07:48:18.096Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "test",
-          "round": 0,
-          "startedAt": "2026-12-20T07:48:18.105Z",
-          "endedAt": "2026-12-20T07:48:50.021Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "verify_issue",
-          "round": 0,
-          "startedAt": "2026-12-20T07:48:50.059Z",
-          "endedAt": "2026-12-20T07:48:50.692Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "commit",
-          "round": 0,
-          "startedAt": "2026-12-20T07:48:50.731Z",
-          "endedAt": "2026-12-20T07:48:51.789Z",
+          "startedAt": "2026-12-20T18:30:26.351Z",
+          "endedAt": "2026-12-20T18:30:28.119Z",
           "outcome": "failed",
-          "error": "EPERM: operation not permitted, rename 'C:\\Users\\yadav\\OneDrive\\Desktop\\DeftShift\\state\\r-20261220\\journal.json.lock.40232.eaba15f6-d263-4f1f-b3fd-24557a3bf9cc.stage' -> 'C:\\Users\\yadav\\OneDrive\\Deskt"
+          "error": "out_of_scope: out_of_scope: backend/debtshift-jest.json"
         }
       ],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:48:51.801Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:30:28.128Z"
     },
     {
-      "key": "AaKE7H_A3oUmtaqyOzQ7",
-      "rule": "python:S8786",
-      "file": "bin/package_build.py",
-      "state": "SKIPPED",
+      "key": "AaKUcNx9KEsU7_AK654s",
+      "rule": "githubactions:S7637",
+      "file": ".github/workflows/sonar.yml",
+      "state": "NEEDS_HUMAN",
       "attempts": 0,
-      "riskScore": 20,
+      "riskScore": 100,
       "riskReasons": [
-        "No test file covers bin/package_build.py (+20)"
+        "Vulnerabilities always need a human, whatever the score would be"
       ],
-      "effortMinutes": 20,
-      "prNumber": 3,
-      "prUrl": "https://github.com/Mansi2007275/software-discovery-tool/pull/3",
+      "effortMinutes": 30,
       "merged": false,
-      "issueVerified": "fixed",
-      "skipReason": "gate_timeout",
-      "steps": [
-        {
-          "name": "claim",
-          "round": 0,
-          "startedAt": "2026-12-20T07:58:54.121Z",
-          "endedAt": "2026-12-20T07:58:55.020Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "worktree",
-          "round": 0,
-          "startedAt": "2026-12-20T07:58:55.031Z",
-          "endedAt": "2026-12-20T07:58:58.384Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "tirion_fix",
-          "round": 0,
-          "startedAt": "2026-12-20T07:58:58.396Z",
-          "endedAt": "2026-12-20T07:59:35.619Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "guard",
-          "round": 0,
-          "startedAt": "2026-12-20T07:59:35.630Z",
-          "endedAt": "2026-12-20T07:59:36.946Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "test",
-          "round": 0,
-          "startedAt": "2026-12-20T07:59:36.958Z",
-          "endedAt": "2026-12-20T08:00:07.501Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "verify_issue",
-          "round": 0,
-          "startedAt": "2026-12-20T08:00:07.627Z",
-          "endedAt": "2026-12-20T08:00:09.361Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "commit",
-          "round": 0,
-          "startedAt": "2026-12-20T08:00:09.373Z",
-          "endedAt": "2026-12-20T08:00:10.392Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "push",
-          "round": 0,
-          "startedAt": "2026-12-20T08:00:10.403Z",
-          "endedAt": "2026-12-20T08:00:14.684Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "open_draft_pr",
-          "round": 0,
-          "startedAt": "2026-12-20T08:00:14.695Z",
-          "endedAt": "2026-12-20T08:00:17.591Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "gate_wait",
-          "round": 0,
-          "startedAt": "2026-12-20T08:00:17.603Z",
-          "endedAt": "2026-12-20T08:20:43.829Z",
-          "outcome": "ok"
-        }
-      ],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T08:20:43.842Z"
-    },
-    {
-      "key": "AaKE7H_A3oUmtaqyOzQ8",
-      "rule": "python:S8786",
-      "file": "bin/package_build.py",
-      "state": "SKIPPED",
-      "attempts": 0,
-      "riskScore": 20,
-      "riskReasons": [
-        "No test file covers bin/package_build.py (+20)"
-      ],
-      "effortMinutes": 20,
-      "prNumber": 4,
-      "prUrl": "https://github.com/Mansi2007275/software-discovery-tool/pull/4",
-      "merged": false,
-      "issueVerified": "fixed",
-      "skipReason": "gate_timeout",
-      "steps": [
-        {
-          "name": "claim",
-          "round": 0,
-          "startedAt": "2026-12-20T08:41:14.572Z",
-          "endedAt": "2026-12-20T08:41:14.624Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "worktree",
-          "round": 0,
-          "startedAt": "2026-12-20T08:41:14.633Z",
-          "endedAt": "2026-12-20T08:41:17.294Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "tirion_fix",
-          "round": 0,
-          "startedAt": "2026-12-20T08:41:17.304Z",
-          "endedAt": "2026-12-20T08:41:54.494Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "guard",
-          "round": 0,
-          "startedAt": "2026-12-20T08:41:54.506Z",
-          "endedAt": "2026-12-20T08:41:55.667Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "test",
-          "round": 0,
-          "startedAt": "2026-12-20T08:41:55.676Z",
-          "endedAt": "2026-12-20T08:42:15.298Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "verify_issue",
-          "round": 0,
-          "startedAt": "2026-12-20T08:42:15.305Z",
-          "endedAt": "2026-12-20T08:42:18.920Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "commit",
-          "round": 0,
-          "startedAt": "2026-12-20T08:42:18.932Z",
-          "endedAt": "2026-12-20T08:42:19.876Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "push",
-          "round": 0,
-          "startedAt": "2026-12-20T08:42:19.886Z",
-          "endedAt": "2026-12-20T08:42:23.939Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "open_draft_pr",
-          "round": 0,
-          "startedAt": "2026-12-20T08:42:23.946Z",
-          "endedAt": "2026-12-20T08:42:26.437Z",
-          "outcome": "ok"
-        },
-        {
-          "name": "gate_wait",
-          "round": 0,
-          "startedAt": "2026-12-20T08:42:26.447Z",
-          "endedAt": "2026-12-20T09:02:43.852Z",
-          "outcome": "ok"
-        }
-      ],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T09:02:43.871Z"
+      "steps": [],
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H-W3oUmtaqyOzQ1",
@@ -891,8 +624,8 @@
       "effortMinutes": 30,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H-p3oUmtaqyOzQ2",
@@ -907,8 +640,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H-p3oUmtaqyOzQ3",
@@ -923,8 +656,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H_A3oUmtaqyOzQ5",
@@ -939,8 +672,8 @@
       "effortMinutes": 30,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H_A3oUmtaqyOzQ6",
@@ -955,8 +688,8 @@
       "effortMinutes": 30,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H-A3oUmtaqyOzQy",
@@ -971,8 +704,8 @@
       "effortMinutes": 30,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H9e3oUmtaqyOzQq",
@@ -987,8 +720,8 @@
       "effortMinutes": 15,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H9e3oUmtaqyOzQr",
@@ -1003,8 +736,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H9e3oUmtaqyOzQs",
@@ -1019,8 +752,8 @@
       "effortMinutes": 30,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H9e3oUmtaqyOzQp",
@@ -1035,8 +768,8 @@
       "effortMinutes": 20,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H8E3oUmtaqyOzQi",
@@ -1051,8 +784,8 @@
       "effortMinutes": 5,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H8E3oUmtaqyOzQj",
@@ -1068,8 +801,8 @@
       "effortMinutes": 10,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H8E3oUmtaqyOzQk",
@@ -1085,8 +818,8 @@
       "effortMinutes": 10,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H9h3oUmtaqyOzQu",
@@ -1101,8 +834,8 @@
       "effortMinutes": 20,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H9_3oUmtaqyOzQx",
@@ -1118,8 +851,8 @@
       "effortMinutes": 5,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H963oUmtaqyOzQw",
@@ -1135,8 +868,8 @@
       "effortMinutes": 5,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H_A3oUmtaqyOzQ-",
@@ -1151,8 +884,8 @@
       "effortMinutes": 30,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H_A3oUmtaqyOzQ9",
@@ -1167,8 +900,8 @@
       "effortMinutes": 30,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H_A3oUmtaqyOzQ_",
@@ -1183,8 +916,8 @@
       "effortMinutes": 30,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H-W3oUmtaqyOzQ0",
@@ -1199,8 +932,8 @@
       "effortMinutes": 30,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "AaKE7H-B3oUmtaqyOzQz",
@@ -1215,8 +948,8 @@
       "effortMinutes": 30,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:backend/package.json:dotenv",
@@ -1231,8 +964,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:backend/package.json:jest",
@@ -1247,8 +980,8 @@
       "effortMinutes": 10,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:backend/package.json:mysql2",
@@ -1263,8 +996,8 @@
       "effortMinutes": 10,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:backend/package.json:swagger-jsdoc",
@@ -1279,8 +1012,8 @@
       "effortMinutes": 10,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:@mui/icons-material",
@@ -1295,8 +1028,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:@mui/material",
@@ -1311,8 +1044,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:@testing-library/jest-dom",
@@ -1327,8 +1060,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:@testing-library/react",
@@ -1343,8 +1076,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:@testing-library/user-event",
@@ -1359,8 +1092,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:react",
@@ -1375,8 +1108,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:react-dom",
@@ -1391,8 +1124,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:react-router-dom",
@@ -1407,8 +1140,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:styled-components",
@@ -1423,8 +1156,8 @@
       "effortMinutes": 10,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:vite",
@@ -1439,8 +1172,8 @@
       "effortMinutes": 10,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:react-frontend/package.json:web-vitals",
@@ -1455,8 +1188,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:package.json:dotenv",
@@ -1471,8 +1204,8 @@
       "effortMinutes": 60,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     },
     {
       "key": "dep:software-discovery-tool:package.json:mysql2",
@@ -1487,8 +1220,8 @@
       "effortMinutes": 10,
       "merged": false,
       "steps": [],
-      "createdAt": "2026-12-20T07:37:21.411Z",
-      "updatedAt": "2026-12-20T07:37:21.411Z"
+      "createdAt": "2026-12-20T18:18:09.750Z",
+      "updatedAt": "2026-12-20T18:18:09.750Z"
     }
   ]
 }

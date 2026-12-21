@@ -3647,3 +3647,735 @@
 2026-12-20T21:36:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_pull_request attempt=1 durationMs=550 ok=true
 2026-12-20T21:36:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_pull_request attempt=1 durationMs=458 ok=true
 2026-12-20T21:36:56+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_pull_request attempt=1 durationMs=488 ok=true
+2026-12-20T23:38:48+05:30 INFO  run   START target=software-discovery-tool run=r-20261220 resumed=false afterCrash=false timeBoxHours=7
+2026-12-20T23:38:49+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=measures/component attempt=1 durationMs=919 ok=true
+2026-12-20T23:38:49+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=issues/search attempt=1 durationMs=367 ok=true
+2026-12-20T23:38:52+05:30 INFO  orch  CALL target=software-discovery-tool service=git operation=fetch attempt=1 durationMs=2575 ok=true
+2026-12-20T23:45:18+05:30 INFO  orch  HEARTBEAT target=software-discovery-tool state=idle queue=0 modelUsd=0 tirionMinutes=0
+2026-12-20T23:47:06+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=746 ok=true
+2026-12-20T23:47:07+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=1762 ok=true
+2026-12-20T23:47:07+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=401 ok=true
+2026-12-20T23:47:08+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=401 ok=true
+2026-12-20T23:47:08+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=348 ok=true
+2026-12-20T23:47:08+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=355 ok=true
+2026-12-20T23:47:08+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKUcNx9KEsU7_AK654s verdict=needs_human score=100 rule=githubactions:S7637 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:09+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=326 ok=true
+2026-12-20T23:47:09+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=435 ok=true
+2026-12-20T23:47:09+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=348 ok=true
+2026-12-20T23:47:09+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=431 ok=true
+2026-12-20T23:47:10+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=340 ok=true
+2026-12-20T23:47:10+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=352 ok=true
+2026-12-20T23:47:10+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-W3oUmtaqyOzQ1 verdict=needs_human score=100 rule=githubactions:S6505 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:10+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=327 ok=true
+2026-12-20T23:47:11+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:47:11+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=374 ok=true
+2026-12-20T23:47:11+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=354 ok=true
+2026-12-20T23:47:12+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=345 ok=true
+2026-12-20T23:47:12+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-20T23:47:12+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-p3oUmtaqyOzQ2 verdict=needs_human score=100 rule=githubactions:S8541 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:12+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=402 ok=true
+2026-12-20T23:47:12+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=423 ok=true
+2026-12-20T23:47:13+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=389 ok=true
+2026-12-20T23:47:13+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=329 ok=true
+2026-12-20T23:47:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=372 ok=true
+2026-12-20T23:47:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=393 ok=true
+2026-12-20T23:47:14+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-p3oUmtaqyOzQ3 verdict=needs_human score=100 rule=githubactions:S8544 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=379 ok=true
+2026-12-20T23:47:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=408 ok=true
+2026-12-20T23:47:15+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=360 ok=true
+2026-12-20T23:47:15+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=420 ok=true
+2026-12-20T23:47:16+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-20T23:47:16+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=339 ok=true
+2026-12-20T23:47:16+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ5 verdict=needs_human score=100 rule=python:S5332 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:16+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=315 ok=true
+2026-12-20T23:47:16+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=375 ok=true
+2026-12-20T23:47:17+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=346 ok=true
+2026-12-20T23:47:17+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=321 ok=true
+2026-12-20T23:47:17+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=388 ok=true
+2026-12-20T23:47:18+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=327 ok=true
+2026-12-20T23:47:18+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ6 verdict=needs_human score=100 rule=python:S5332 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:18+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=307 ok=true
+2026-12-20T23:47:18+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=349 ok=true
+2026-12-20T23:47:18+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=382 ok=true
+2026-12-20T23:47:19+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=397 ok=true
+2026-12-20T23:47:19+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=392 ok=true
+2026-12-20T23:47:20+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:47:20+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-A3oUmtaqyOzQy verdict=needs_human score=100 rule=githubactions:S7637 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:20+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=389 ok=true
+2026-12-20T23:47:20+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=395 ok=true
+2026-12-20T23:47:20+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=348 ok=true
+2026-12-20T23:47:21+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=344 ok=true
+2026-12-20T23:47:21+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=353 ok=true
+2026-12-20T23:47:21+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=397 ok=true
+2026-12-20T23:47:21+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9e3oUmtaqyOzQq verdict=needs_human score=100 rule=docker:S6471 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:22+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=348 ok=true
+2026-12-20T23:47:22+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=399 ok=true
+2026-12-20T23:47:22+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=408 ok=true
+2026-12-20T23:47:23+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=367 ok=true
+2026-12-20T23:47:23+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=340 ok=true
+2026-12-20T23:47:23+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=457 ok=true
+2026-12-20T23:47:23+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9e3oUmtaqyOzQr verdict=needs_human score=100 rule=docker:S8543 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:24+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=349 ok=true
+2026-12-20T23:47:24+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=355 ok=true
+2026-12-20T23:47:24+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=401 ok=true
+2026-12-20T23:47:25+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:47:25+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:47:25+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=400 ok=true
+2026-12-20T23:47:25+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9e3oUmtaqyOzQs verdict=needs_human score=100 rule=docker:S6505 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:26+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=337 ok=true
+2026-12-20T23:47:26+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=356 ok=true
+2026-12-20T23:47:26+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=338 ok=true
+2026-12-20T23:47:27+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=407 ok=true
+2026-12-20T23:47:27+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=454 ok=true
+2026-12-20T23:47:27+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=344 ok=true
+2026-12-20T23:47:27+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9e3oUmtaqyOzQp verdict=needs_human score=100 rule=docker:S6470 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:28+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=453 ok=true
+2026-12-20T23:47:28+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=460 ok=true
+2026-12-20T23:47:28+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=349 ok=true
+2026-12-20T23:47:29+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=455 ok=true
+2026-12-20T23:47:29+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=357 ok=true
+2026-12-20T23:47:29+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=408 ok=true
+2026-12-20T23:47:29+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQi verdict=needs_human score=100 rule=javascript:S5689 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:30+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=352 ok=true
+2026-12-20T23:47:30+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=360 ok=true
+2026-12-20T23:47:30+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=346 ok=true
+2026-12-20T23:47:31+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:47:31+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=408 ok=true
+2026-12-20T23:47:31+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=364 ok=true
+2026-12-20T23:47:31+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj verdict=needs_human score=50 rule=javascript:S2871 reasons="Severity is CRITICAL (+30); No test file covers backend/index.js (+20)"
+2026-12-20T23:47:32+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=331 ok=true
+2026-12-20T23:47:32+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=416 ok=true
+2026-12-20T23:47:32+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=958 ok=true
+2026-12-20T23:47:32+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=382 ok=true
+2026-12-20T23:47:33+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=328 ok=true
+2026-12-20T23:47:33+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=313 ok=true
+2026-12-20T23:47:33+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQk verdict=needs_human score=50 rule=javascript:S2871 reasons="Severity is CRITICAL (+30); No test file covers backend/index.js (+20)"
+2026-12-20T23:47:34+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=396 ok=true
+2026-12-20T23:47:34+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=401 ok=true
+2026-12-20T23:47:34+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=349 ok=true
+2026-12-20T23:47:34+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=336 ok=true
+2026-12-20T23:47:35+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=320 ok=true
+2026-12-20T23:47:35+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=413 ok=true
+2026-12-20T23:47:35+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl verdict=queue score=10 rule=javascript:S7773 reasons="No test file covers backend/index.js (+20); A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:47:35+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-20T23:47:35+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=422 ok=true
+2026-12-20T23:47:36+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=381 ok=true
+2026-12-20T23:47:36+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=383 ok=true
+2026-12-20T23:47:37+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=429 ok=true
+2026-12-20T23:47:37+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:47:37+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm verdict=queue score=10 rule=javascript:S7773 reasons="No test file covers backend/index.js (+20); A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:47:37+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=337 ok=true
+2026-12-20T23:47:38+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=593 ok=true
+2026-12-20T23:47:38+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=312 ok=true
+2026-12-20T23:47:38+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=294 ok=true
+2026-12-20T23:47:38+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=344 ok=true
+2026-12-20T23:47:39+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-20T23:47:39+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQn verdict=queue score=10 rule=javascript:S7773 reasons="No test file covers backend/index.js (+20); A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:47:39+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=349 ok=true
+2026-12-20T23:47:39+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=356 ok=true
+2026-12-20T23:47:39+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=306 ok=true
+2026-12-20T23:47:40+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=341 ok=true
+2026-12-20T23:47:40+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=412 ok=true
+2026-12-20T23:47:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=400 ok=true
+2026-12-20T23:47:41+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQo verdict=queue score=10 rule=javascript:S7773 reasons="No test file covers backend/index.js (+20); A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:47:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=389 ok=true
+2026-12-20T23:47:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=397 ok=true
+2026-12-20T23:47:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=398 ok=true
+2026-12-20T23:47:42+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=354 ok=true
+2026-12-20T23:47:42+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=343 ok=true
+2026-12-20T23:47:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=392 ok=true
+2026-12-20T23:47:43+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 verdict=queue score=20 rule=javascript:S9383 reasons="No test file covers bin/database_build.js (+20)"
+2026-12-20T23:47:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=418 ok=true
+2026-12-20T23:47:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=424 ok=true
+2026-12-20T23:47:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=349 ok=true
+2026-12-20T23:47:44+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=402 ok=true
+2026-12-20T23:47:44+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=343 ok=true
+2026-12-20T23:47:44+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-20T23:47:45+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=447 ok=true
+2026-12-20T23:47:45+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=365 ok=true
+2026-12-20T23:47:45+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9h3oUmtaqyOzQt verdict=queue score=20 rule=javascript:S8786 reasons="No test file covers react-frontend/src/components/SearchBar.jsx (+20)"
+2026-12-20T23:47:46+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=402 ok=true
+2026-12-20T23:47:46+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=409 ok=true
+2026-12-20T23:47:46+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=420 ok=true
+2026-12-20T23:47:47+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=364 ok=true
+2026-12-20T23:47:47+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:47:47+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=299 ok=true
+2026-12-20T23:47:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=316 ok=true
+2026-12-20T23:47:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=394 ok=true
+2026-12-20T23:47:48+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9h3oUmtaqyOzQu verdict=needs_human score=100 rule=jssecurity:S8476 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=401 ok=true
+2026-12-20T23:47:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=409 ok=true
+2026-12-20T23:47:49+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=407 ok=true
+2026-12-20T23:47:49+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=352 ok=true
+2026-12-20T23:47:50+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=401 ok=true
+2026-12-20T23:47:50+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=362 ok=true
+2026-12-20T23:47:50+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9_3oUmtaqyOzQx verdict=needs_human score=50 rule=css:S4657 reasons="Severity is CRITICAL (+30); No test file covers react-frontend/src/App.css (+20)"
+2026-12-20T23:47:50+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=454 ok=true
+2026-12-20T23:47:50+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=460 ok=true
+2026-12-20T23:47:51+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=372 ok=true
+2026-12-20T23:47:51+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=326 ok=true
+2026-12-20T23:47:51+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=359 ok=true
+2026-12-20T23:47:52+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=411 ok=true
+2026-12-20T23:47:52+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=338 ok=true
+2026-12-20T23:47:53+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=368 ok=true
+2026-12-20T23:47:53+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9j3oUmtaqyOzQv verdict=queue score=10 rule=javascript:S6848 reasons="No test file covers react-frontend/src/components/Navbar/Navbar.jsx (+20); A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:47:53+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:47:53+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=411 ok=true
+2026-12-20T23:47:53+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=512 ok=true
+2026-12-20T23:47:54+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=441 ok=true
+2026-12-20T23:47:54+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=305 ok=true
+2026-12-20T23:47:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=302 ok=true
+2026-12-20T23:47:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=360 ok=true
+2026-12-20T23:47:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=348 ok=true
+2026-12-20T23:47:55+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H963oUmtaqyOzQw verdict=needs_human score=50 rule=css:S9424 reasons="Severity is BLOCKER (+30); No test file covers react-frontend/src/screens/Faq/faq.css (+20)"
+2026-12-20T23:47:56+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=290 ok=true
+2026-12-20T23:47:56+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=337 ok=true
+2026-12-20T23:47:56+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=351 ok=true
+2026-12-20T23:47:56+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=393 ok=true
+2026-12-20T23:47:57+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-20T23:47:57+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:47:57+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ- verdict=needs_human score=100 rule=python:S5332 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:47:58+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-20T23:47:58+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=408 ok=true
+2026-12-20T23:47:58+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=399 ok=true
+2026-12-20T23:47:58+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:47:59+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-20T23:47:59+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=351 ok=true
+2026-12-20T23:47:59+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ9 verdict=needs_human score=100 rule=python:S5332 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:00+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-20T23:48:00+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=410 ok=true
+2026-12-20T23:48:00+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=347 ok=true
+2026-12-20T23:48:00+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-20T23:48:01+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-20T23:48:01+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=310 ok=true
+2026-12-20T23:48:01+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ7 verdict=queue score=20 rule=python:S8786 reasons="No test file covers bin/package_build.py (+20)"
+2026-12-20T23:48:01+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=291 ok=true
+2026-12-20T23:48:02+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=584 ok=true
+2026-12-20T23:48:02+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=316 ok=true
+2026-12-20T23:48:02+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=327 ok=true
+2026-12-20T23:48:02+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=353 ok=true
+2026-12-20T23:48:03+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=313 ok=true
+2026-12-20T23:48:03+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ8 verdict=queue score=20 rule=python:S8786 reasons="No test file covers bin/package_build.py (+20)"
+2026-12-20T23:48:03+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=397 ok=true
+2026-12-20T23:48:03+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=417 ok=true
+2026-12-20T23:48:04+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=385 ok=true
+2026-12-20T23:48:04+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=325 ok=true
+2026-12-20T23:48:04+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=320 ok=true
+2026-12-20T23:48:05+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=339 ok=true
+2026-12-20T23:48:05+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ_ verdict=needs_human score=100 rule=pythonsecurity:S8707 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:05+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=385 ok=true
+2026-12-20T23:48:05+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=390 ok=true
+2026-12-20T23:48:05+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=401 ok=true
+2026-12-20T23:48:06+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=407 ok=true
+2026-12-20T23:48:06+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:48:07+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=392 ok=true
+2026-12-20T23:48:07+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-W3oUmtaqyOzQ0 verdict=needs_human score=100 rule=githubactions:S7637 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:07+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-20T23:48:07+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=408 ok=true
+2026-12-20T23:48:08+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=814 ok=true
+2026-12-20T23:48:08+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-20T23:48:09+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-20T23:48:09+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=420 ok=true
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-B3oUmtaqyOzQz verdict=needs_human score=100 rule=githubactions:S7637 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:dotenv verdict=needs_human score=100 rule=npm:outdated:dotenv reasons="A major dependency version bump always needs a human"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:express verdict=queue score=-10 rule=npm:outdated:express reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:jest verdict=needs_human score=100 rule=npm:outdated:jest reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:mysql2 verdict=needs_human score=100 rule=npm:outdated:mysql2 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:supertest verdict=queue score=-10 rule=npm:outdated:supertest reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:swagger-jsdoc verdict=needs_human score=100 rule=npm:outdated:swagger-jsdoc reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@emotion/react verdict=queue score=-10 rule=npm:outdated:@emotion/react reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@emotion/styled verdict=queue score=-10 rule=npm:outdated:@emotion/styled reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@mui/icons-material verdict=needs_human score=100 rule=npm:outdated:@mui/icons-material reasons="A major dependency version bump always needs a human"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@mui/material verdict=needs_human score=100 rule=npm:outdated:@mui/material reasons="A major dependency version bump always needs a human"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@testing-library/jest-dom verdict=needs_human score=100 rule=npm:outdated:@testing-library/jest-dom reasons="A major dependency version bump always needs a human"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@testing-library/react verdict=needs_human score=100 rule=npm:outdated:@testing-library/react reasons="A major dependency version bump always needs a human"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@testing-library/user-event verdict=needs_human score=100 rule=npm:outdated:@testing-library/user-event reasons="A major dependency version bump always needs a human"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@vitejs/plugin-react verdict=queue score=-10 rule=npm:outdated:@vitejs/plugin-react reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:prop-types verdict=queue score=-10 rule=npm:outdated:prop-types reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react verdict=needs_human score=100 rule=npm:outdated:react reasons="A major dependency version bump always needs a human"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-alice-carousel verdict=queue score=-10 rule=npm:outdated:react-alice-carousel reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-dom verdict=needs_human score=100 rule=npm:outdated:react-dom reasons="A major dependency version bump always needs a human"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-icons verdict=queue score=-10 rule=npm:outdated:react-icons reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-paginate verdict=queue score=-10 rule=npm:outdated:react-paginate reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-router-dom verdict=needs_human score=100 rule=npm:outdated:react-router-dom reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-slick verdict=queue score=-10 rule=npm:outdated:react-slick reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:styled-components verdict=needs_human score=100 rule=npm:outdated:styled-components reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:vite verdict=needs_human score=100 rule=npm:outdated:vite reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:web-vitals verdict=needs_human score=100 rule=npm:outdated:web-vitals reasons="A major dependency version bump always needs a human"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:package.json:dotenv verdict=needs_human score=100 rule=npm:outdated:dotenv reasons="A major dependency version bump always needs a human"
+2026-12-20T23:48:09+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:package.json:mysql2 verdict=needs_human score=100 rule=npm:outdated:mysql2 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-20T23:48:10+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=351 ok=true
+2026-12-20T23:48:10+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=343 ok=true
+2026-12-20T23:48:10+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=335 ok=true
+2026-12-20T23:48:11+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=375 ok=true
+2026-12-20T23:48:11+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=330 ok=true
+2026-12-20T23:48:11+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=381 ok=true
+2026-12-20T23:48:12+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=407 ok=true
+2026-12-20T23:48:12+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=392 ok=true
+2026-12-20T23:48:13+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=382 ok=true
+2026-12-20T23:48:13+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=400 ok=true
+2026-12-20T23:48:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=522 ok=true
+2026-12-20T23:48:14+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9j3oUmtaqyOzQv verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-20T23:48:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=332 ok=true
+2026-12-20T23:48:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=366 ok=true
+2026-12-20T23:48:15+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=525 ok=true
+2026-12-20T23:48:15+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQn verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-20T23:48:15+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=373 ok=true
+2026-12-20T23:48:15+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQo verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-20T23:48:16+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=389 ok=true
+2026-12-20T23:48:16+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=406 ok=true
+2026-12-20T23:48:16+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9h3oUmtaqyOzQt verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-20T23:48:17+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=395 ok=true
+2026-12-20T23:48:17+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ7 verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-20T23:48:17+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=397 ok=true
+2026-12-20T23:48:17+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ8 verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-20T23:48:17+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=332 ok=true
+2026-12-20T23:48:18+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=363 ok=true
+2026-12-20T23:48:18+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=351 ok=true
+2026-12-20T23:48:18+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=307 ok=true
+2026-12-20T23:48:19+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=329 ok=true
+2026-12-20T23:48:19+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=347 ok=true
+2026-12-20T23:48:20+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=413 ok=true
+2026-12-20T23:48:20+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=398 ok=true
+2026-12-20T23:48:21+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=407 ok=true
+2026-12-20T23:48:21+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=745 ok=true
+2026-12-20T23:48:22+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=367 ok=true
+2026-12-20T23:48:22+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=409 ok=true
+2026-12-20T23:48:23+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=347 ok=true
+2026-12-20T23:48:23+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=398 ok=true
+2026-12-20T23:48:23+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=455 ok=true
+2026-12-20T23:48:24+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=373 ok=true
+2026-12-20T23:48:24+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=332 ok=true
+2026-12-20T23:48:25+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=353 ok=true
+2026-12-20T23:48:25+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=454 ok=true
+2026-12-20T23:48:25+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=356 ok=true
+2026-12-20T23:48:26+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=388 ok=true
+2026-12-20T23:48:26+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=420 ok=true
+2026-12-20T23:48:26+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=330 ok=true
+2026-12-20T23:48:27+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=368 ok=true
+2026-12-20T23:48:27+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=411 ok=true
+2026-12-20T23:48:28+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=315 ok=true
+2026-12-20T23:48:28+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=386 ok=true
+2026-12-20T23:48:28+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=381 ok=true
+2026-12-20T23:48:29+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=375 ok=true
+2026-12-20T23:48:29+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=405 ok=true
+2026-12-20T23:48:30+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=404 ok=true
+2026-12-20T23:48:30+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=373 ok=true
+2026-12-20T23:48:30+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=377 ok=true
+2026-12-20T23:48:31+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=308 ok=true
+2026-12-20T23:48:31+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=353 ok=true
+2026-12-20T23:48:31+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=350 ok=true
+2026-12-20T23:48:32+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=406 ok=true
+2026-12-20T23:48:32+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=310 ok=true
+2026-12-20T23:48:33+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=388 ok=true
+2026-12-20T23:48:33+05:30 INFO  orch  ORCH target=software-discovery-tool decision=refill found=52 added=52 queued=4 reason=scout
+2026-12-20T23:48:33+05:30 WARN  orch  SKIP target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:express reason=dep_jobs_disabled
+2026-12-20T23:48:33+05:30 WARN  orch  SKIP target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-slick reason=dep_jobs_disabled
+2026-12-20T23:48:33+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl step=claim (1/12) rule=javascript:S7773
+2026-12-20T23:48:33+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=rules/show attempt=1 durationMs=438 ok=true
+2026-12-20T23:48:33+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl step=claim (1/12) rule=javascript:S7773
+2026-12-20T23:48:33+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl step=worktree (2/12) rule=javascript:S7773
+2026-12-20T23:48:35+05:30 INFO  orch  CALL target=software-discovery-tool service=git operation=fetch attempt=1 durationMs=1213 ok=true
+2026-12-20T23:48:36+05:30 INFO  orch  CALL target=software-discovery-tool service=git operation=ls-remote attempt=1 durationMs=894 ok=true
+2026-12-20T23:48:37+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl step=worktree (2/12) rule=javascript:S7773
+2026-12-20T23:48:37+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl step=tirion_fix (3/12) rule=javascript:S7773
+2026-12-20T23:49:19+05:30 INFO  orch  CALL target=software-discovery-tool service=tirion operation=run attempt=1 durationMs=40473 ok=true
+2026-12-20T23:49:19+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl step=tirion_fix (3/12) rule=javascript:S7773
+2026-12-20T23:49:19+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl step=guard (4/12) rule=javascript:S7773
+2026-12-20T23:49:20+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl step=guard (4/12) rule=javascript:S7773
+2026-12-20T23:49:20+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl step=test (5/12) rule=javascript:S7773
+2026-12-20T23:49:45+05:30 WARN  fixer STEP_FAILED target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl step=test (5/12) rule=javascript:S7773
+2026-12-20T23:49:45+05:30 WARN  orch  SKIP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl reason=service_error:process
+2026-12-20T23:49:45+05:30 INFO  orch  ORCH target=software-discovery-tool decision=wait waitMs=599999 reason=gap_between_jobs
+2026-12-20T23:50:18+05:30 INFO  orch  HEARTBEAT target=software-discovery-tool state=idle queue=10 modelUsd=0 tirionMinutes=0
+2026-12-20T23:55:18+05:30 INFO  orch  HEARTBEAT target=software-discovery-tool state=idle queue=10 modelUsd=0 tirionMinutes=0
+2026-12-20T23:59:47+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 step=claim (1/12) rule=javascript:S9383
+2026-12-20T23:59:48+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=rules/show attempt=1 durationMs=755 ok=true
+2026-12-20T23:59:48+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 step=claim (1/12) rule=javascript:S9383
+2026-12-20T23:59:48+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 step=worktree (2/12) rule=javascript:S9383
+2026-12-20T23:59:49+05:30 INFO  orch  CALL target=software-discovery-tool service=git operation=fetch attempt=1 durationMs=1063 ok=true
+2026-12-20T23:59:58+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 step=worktree (2/12) rule=javascript:S9383
+2026-12-20T23:59:58+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 step=tirion_fix (3/12) rule=javascript:S9383
+2026-12-21T00:00:18+05:30 INFO  orch  HEARTBEAT target=software-discovery-tool state="job AaKE7H-93oUmtaqyOzQ4" queue=9 modelUsd=0 tirionMinutes=0
+2026-12-21T00:00:26+05:30 INFO  orch  CALL target=software-discovery-tool service=tirion operation=run attempt=1 durationMs=27017 ok=true
+2026-12-21T00:00:26+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 step=tirion_fix (3/12) rule=javascript:S9383
+2026-12-21T00:00:26+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 step=guard (4/12) rule=javascript:S9383
+2026-12-21T00:00:28+05:30 WARN  fixer STEP_FAILED target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 step=guard (4/12) rule=javascript:S9383
+2026-12-21T00:00:28+05:30 WARN  orch  SKIP target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 reason=guard:out_of_scope
+2026-12-21T00:00:28+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=issues/search attempt=1 durationMs=519 ok=true
+2026-12-21T00:00:29+05:30 INFO  orch  CALL target=software-discovery-tool service=git operation=fetch attempt=1 durationMs=961 ok=true
+2026-12-21T00:01:39+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=507 ok=true
+2026-12-21T00:01:39+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=521 ok=true
+2026-12-21T00:01:39+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=336 ok=true
+2026-12-21T00:01:40+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=1733 ok=true
+2026-12-21T00:01:40+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=366 ok=true
+2026-12-21T00:01:40+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=382 ok=true
+2026-12-21T00:01:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKUcNx9KEsU7_AK654s verdict=needs_human score=100 rule=githubactions:S7637 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=347 ok=true
+2026-12-21T00:01:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=354 ok=true
+2026-12-21T00:01:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=373 ok=true
+2026-12-21T00:01:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:01:42+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:01:42+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=408 ok=true
+2026-12-21T00:01:42+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-W3oUmtaqyOzQ1 verdict=needs_human score=100 rule=githubactions:S6505 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=309 ok=true
+2026-12-21T00:01:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=315 ok=true
+2026-12-21T00:01:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=330 ok=true
+2026-12-21T00:01:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=306 ok=true
+2026-12-21T00:01:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=320 ok=true
+2026-12-21T00:01:44+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=348 ok=true
+2026-12-21T00:01:44+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-p3oUmtaqyOzQ2 verdict=needs_human score=100 rule=githubactions:S8541 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:44+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-21T00:01:44+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=409 ok=true
+2026-12-21T00:01:45+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=353 ok=true
+2026-12-21T00:01:45+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=360 ok=true
+2026-12-21T00:01:45+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=290 ok=true
+2026-12-21T00:01:46+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=347 ok=true
+2026-12-21T00:01:46+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-p3oUmtaqyOzQ3 verdict=needs_human score=100 rule=githubactions:S8544 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:46+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=305 ok=true
+2026-12-21T00:01:46+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=358 ok=true
+2026-12-21T00:01:46+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=307 ok=true
+2026-12-21T00:01:47+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=289 ok=true
+2026-12-21T00:01:47+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=308 ok=true
+2026-12-21T00:01:47+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=306 ok=true
+2026-12-21T00:01:47+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ5 verdict=needs_human score=100 rule=python:S5332 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:47+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=311 ok=true
+2026-12-21T00:01:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=359 ok=true
+2026-12-21T00:01:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=293 ok=true
+2026-12-21T00:01:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=361 ok=true
+2026-12-21T00:01:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=302 ok=true
+2026-12-21T00:01:49+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=331 ok=true
+2026-12-21T00:01:49+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ6 verdict=needs_human score=100 rule=python:S5332 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:49+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=307 ok=true
+2026-12-21T00:01:49+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=336 ok=true
+2026-12-21T00:01:49+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=356 ok=true
+2026-12-21T00:01:50+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=424 ok=true
+2026-12-21T00:01:50+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=390 ok=true
+2026-12-21T00:01:51+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-21T00:01:51+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-A3oUmtaqyOzQy verdict=needs_human score=100 rule=githubactions:S7637 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:51+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=301 ok=true
+2026-12-21T00:01:51+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=345 ok=true
+2026-12-21T00:01:51+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=301 ok=true
+2026-12-21T00:01:52+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=380 ok=true
+2026-12-21T00:01:52+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-21T00:01:53+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-21T00:01:53+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9e3oUmtaqyOzQq verdict=needs_human score=100 rule=docker:S6471 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:53+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=386 ok=true
+2026-12-21T00:01:53+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=392 ok=true
+2026-12-21T00:01:53+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=299 ok=true
+2026-12-21T00:01:54+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-21T00:01:54+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=318 ok=true
+2026-12-21T00:01:54+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=314 ok=true
+2026-12-21T00:01:54+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9e3oUmtaqyOzQr verdict=needs_human score=100 rule=docker:S8543 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=314 ok=true
+2026-12-21T00:01:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=322 ok=true
+2026-12-21T00:01:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=364 ok=true
+2026-12-21T00:01:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-21T00:01:56+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-21T00:01:56+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-21T00:01:56+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9e3oUmtaqyOzQs verdict=needs_human score=100 rule=docker:S6505 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:57+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=399 ok=true
+2026-12-21T00:01:57+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=407 ok=true
+2026-12-21T00:01:57+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=398 ok=true
+2026-12-21T00:01:57+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-21T00:01:58+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=409 ok=true
+2026-12-21T00:01:58+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-21T00:01:58+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9e3oUmtaqyOzQp verdict=needs_human score=100 rule=docker:S6470 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:01:59+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:01:59+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=410 ok=true
+2026-12-21T00:01:59+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=399 ok=true
+2026-12-21T00:01:59+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=352 ok=true
+2026-12-21T00:02:00+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=304 ok=true
+2026-12-21T00:02:00+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=333 ok=true
+2026-12-21T00:02:00+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQi verdict=needs_human score=100 rule=javascript:S5689 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:01+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-21T00:02:01+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=412 ok=true
+2026-12-21T00:02:01+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=303 ok=true
+2026-12-21T00:02:01+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=402 ok=true
+2026-12-21T00:02:02+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=373 ok=true
+2026-12-21T00:02:02+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=335 ok=true
+2026-12-21T00:02:02+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQj verdict=needs_human score=50 rule=javascript:S2871 reasons="Severity is CRITICAL (+30); No test file covers backend/index.js (+20)"
+2026-12-21T00:02:02+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-21T00:02:02+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=414 ok=true
+2026-12-21T00:02:03+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=393 ok=true
+2026-12-21T00:02:03+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=408 ok=true
+2026-12-21T00:02:04+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:04+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=301 ok=true
+2026-12-21T00:02:04+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQk verdict=needs_human score=50 rule=javascript:S2871 reasons="Severity is CRITICAL (+30); No test file covers backend/index.js (+20)"
+2026-12-21T00:02:04+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=326 ok=true
+2026-12-21T00:02:04+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=334 ok=true
+2026-12-21T00:02:05+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=349 ok=true
+2026-12-21T00:02:05+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=308 ok=true
+2026-12-21T00:02:05+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=348 ok=true
+2026-12-21T00:02:06+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=360 ok=true
+2026-12-21T00:02:06+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQl verdict=queue score=10 rule=javascript:S7773 reasons="No test file covers backend/index.js (+20); A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:06+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=398 ok=true
+2026-12-21T00:02:06+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-21T00:02:07+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=393 ok=true
+2026-12-21T00:02:07+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-21T00:02:07+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=407 ok=true
+2026-12-21T00:02:08+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-21T00:02:08+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm verdict=queue score=10 rule=javascript:S7773 reasons="No test file covers backend/index.js (+20); A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:08+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=400 ok=true
+2026-12-21T00:02:08+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=408 ok=true
+2026-12-21T00:02:09+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=407 ok=true
+2026-12-21T00:02:09+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=412 ok=true
+2026-12-21T00:02:09+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=394 ok=true
+2026-12-21T00:02:10+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:10+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQn verdict=queue score=10 rule=javascript:S7773 reasons="No test file covers backend/index.js (+20); A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:10+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-21T00:02:10+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=412 ok=true
+2026-12-21T00:02:11+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=357 ok=true
+2026-12-21T00:02:11+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=337 ok=true
+2026-12-21T00:02:11+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-21T00:02:12+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-21T00:02:12+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQo verdict=queue score=10 rule=javascript:S7773 reasons="No test file covers backend/index.js (+20); A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:12+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=402 ok=true
+2026-12-21T00:02:12+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=410 ok=true
+2026-12-21T00:02:13+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=325 ok=true
+2026-12-21T00:02:13+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=341 ok=true
+2026-12-21T00:02:13+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=355 ok=true
+2026-12-21T00:02:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=383 ok=true
+2026-12-21T00:02:14+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-93oUmtaqyOzQ4 verdict=queue score=20 rule=javascript:S9383 reasons="No test file covers bin/database_build.js (+20)"
+2026-12-21T00:02:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=383 ok=true
+2026-12-21T00:02:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=400 ok=true
+2026-12-21T00:02:14+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=401 ok=true
+2026-12-21T00:02:15+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=314 ok=true
+2026-12-21T00:02:15+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=372 ok=true
+2026-12-21T00:02:16+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:16+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:16+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=402 ok=true
+2026-12-21T00:02:16+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9h3oUmtaqyOzQt verdict=queue score=20 rule=javascript:S8786 reasons="No test file covers react-frontend/src/components/SearchBar.jsx (+20)"
+2026-12-21T00:02:17+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=353 ok=true
+2026-12-21T00:02:17+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=605 ok=true
+2026-12-21T00:02:17+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=302 ok=true
+2026-12-21T00:02:18+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=422 ok=true
+2026-12-21T00:02:18+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=378 ok=true
+2026-12-21T00:02:18+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=402 ok=true
+2026-12-21T00:02:19+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=331 ok=true
+2026-12-21T00:02:19+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=343 ok=true
+2026-12-21T00:02:19+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9h3oUmtaqyOzQu verdict=needs_human score=100 rule=jssecurity:S8476 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:19+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-21T00:02:19+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=412 ok=true
+2026-12-21T00:02:20+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-21T00:02:20+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-21T00:02:21+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=299 ok=true
+2026-12-21T00:02:21+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=323 ok=true
+2026-12-21T00:02:21+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9_3oUmtaqyOzQx verdict=needs_human score=50 rule=css:S4657 reasons="Severity is CRITICAL (+30); No test file covers react-frontend/src/App.css (+20)"
+2026-12-21T00:02:21+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=337 ok=true
+2026-12-21T00:02:21+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=349 ok=true
+2026-12-21T00:02:22+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=342 ok=true
+2026-12-21T00:02:22+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=309 ok=true
+2026-12-21T00:02:22+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=416 ok=true
+2026-12-21T00:02:23+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=352 ok=true
+2026-12-21T00:02:23+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=406 ok=true
+2026-12-21T00:02:23+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=338 ok=true
+2026-12-21T00:02:23+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9j3oUmtaqyOzQv verdict=queue score=10 rule=javascript:S6848 reasons="No test file covers react-frontend/src/components/Navbar/Navbar.jsx (+20); A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:24+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:24+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=412 ok=true
+2026-12-21T00:02:24+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=400 ok=true
+2026-12-21T00:02:25+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=422 ok=true
+2026-12-21T00:02:25+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=386 ok=true
+2026-12-21T00:02:25+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=360 ok=true
+2026-12-21T00:02:26+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=338 ok=true
+2026-12-21T00:02:26+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=416 ok=true
+2026-12-21T00:02:26+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H963oUmtaqyOzQw verdict=needs_human score=50 rule=css:S9424 reasons="Severity is BLOCKER (+30); No test file covers react-frontend/src/screens/Faq/faq.css (+20)"
+2026-12-21T00:02:27+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=428 ok=true
+2026-12-21T00:02:27+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=436 ok=true
+2026-12-21T00:02:27+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=393 ok=true
+2026-12-21T00:02:27+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=383 ok=true
+2026-12-21T00:02:28+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=347 ok=true
+2026-12-21T00:02:28+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=400 ok=true
+2026-12-21T00:02:28+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ- verdict=needs_human score=100 rule=python:S5332 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:29+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=365 ok=true
+2026-12-21T00:02:29+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=373 ok=true
+2026-12-21T00:02:29+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=393 ok=true
+2026-12-21T00:02:29+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:30+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=458 ok=true
+2026-12-21T00:02:30+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=349 ok=true
+2026-12-21T00:02:30+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ9 verdict=needs_human score=100 rule=python:S5332 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:31+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-21T00:02:31+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=439 ok=true
+2026-12-21T00:02:31+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=375 ok=true
+2026-12-21T00:02:31+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=407 ok=true
+2026-12-21T00:02:32+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=403 ok=true
+2026-12-21T00:02:32+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=404 ok=true
+2026-12-21T00:02:32+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ7 verdict=queue score=20 rule=python:S8786 reasons="No test file covers bin/package_build.py (+20)"
+2026-12-21T00:02:33+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=372 ok=true
+2026-12-21T00:02:33+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=382 ok=true
+2026-12-21T00:02:33+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=305 ok=true
+2026-12-21T00:02:33+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:34+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=374 ok=true
+2026-12-21T00:02:34+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=300 ok=true
+2026-12-21T00:02:34+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ8 verdict=queue score=20 rule=python:S8786 reasons="No test file covers bin/package_build.py (+20)"
+2026-12-21T00:02:35+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=383 ok=true
+2026-12-21T00:02:35+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=407 ok=true
+2026-12-21T00:02:35+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=390 ok=true
+2026-12-21T00:02:35+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=401 ok=true
+2026-12-21T00:02:36+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=377 ok=true
+2026-12-21T00:02:36+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:36+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ_ verdict=needs_human score=100 rule=pythonsecurity:S8707 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:36+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=299 ok=true
+2026-12-21T00:02:37+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=341 ok=true
+2026-12-21T00:02:37+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=372 ok=true
+2026-12-21T00:02:37+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=355 ok=true
+2026-12-21T00:02:38+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=320 ok=true
+2026-12-21T00:02:38+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=384 ok=true
+2026-12-21T00:02:38+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-W3oUmtaqyOzQ0 verdict=needs_human score=100 rule=githubactions:S7637 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:38+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=326 ok=true
+2026-12-21T00:02:38+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=340 ok=true
+2026-12-21T00:02:39+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=377 ok=true
+2026-12-21T00:02:39+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=315 ok=true
+2026-12-21T00:02:39+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=380 ok=true
+2026-12-21T00:02:40+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_file_content attempt=1 durationMs=290 ok=true
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H-B3oUmtaqyOzQz verdict=needs_human score=100 rule=githubactions:S7637 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:dotenv verdict=needs_human score=100 rule=npm:outdated:dotenv reasons="A major dependency version bump always needs a human"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:express verdict=queue score=-10 rule=npm:outdated:express reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:jest verdict=needs_human score=100 rule=npm:outdated:jest reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:mysql2 verdict=needs_human score=100 rule=npm:outdated:mysql2 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:supertest verdict=queue score=-10 rule=npm:outdated:supertest reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:swagger-jsdoc verdict=needs_human score=100 rule=npm:outdated:swagger-jsdoc reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@emotion/react verdict=queue score=-10 rule=npm:outdated:@emotion/react reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@emotion/styled verdict=queue score=-10 rule=npm:outdated:@emotion/styled reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@mui/icons-material verdict=needs_human score=100 rule=npm:outdated:@mui/icons-material reasons="A major dependency version bump always needs a human"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@mui/material verdict=needs_human score=100 rule=npm:outdated:@mui/material reasons="A major dependency version bump always needs a human"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@testing-library/jest-dom verdict=needs_human score=100 rule=npm:outdated:@testing-library/jest-dom reasons="A major dependency version bump always needs a human"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@testing-library/react verdict=needs_human score=100 rule=npm:outdated:@testing-library/react reasons="A major dependency version bump always needs a human"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@testing-library/user-event verdict=needs_human score=100 rule=npm:outdated:@testing-library/user-event reasons="A major dependency version bump always needs a human"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@vitejs/plugin-react verdict=queue score=-10 rule=npm:outdated:@vitejs/plugin-react reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:prop-types verdict=queue score=-10 rule=npm:outdated:prop-types reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react verdict=needs_human score=100 rule=npm:outdated:react reasons="A major dependency version bump always needs a human"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-alice-carousel verdict=queue score=-10 rule=npm:outdated:react-alice-carousel reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-dom verdict=needs_human score=100 rule=npm:outdated:react-dom reasons="A major dependency version bump always needs a human"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-icons verdict=queue score=-10 rule=npm:outdated:react-icons reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-paginate verdict=queue score=-10 rule=npm:outdated:react-paginate reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-router-dom verdict=needs_human score=100 rule=npm:outdated:react-router-dom reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:react-slick verdict=queue score=-10 rule=npm:outdated:react-slick reasons="A code smell with 10 minutes or less of effort (-10)"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:styled-components verdict=needs_human score=100 rule=npm:outdated:styled-components reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:vite verdict=needs_human score=100 rule=npm:outdated:vite reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:web-vitals verdict=needs_human score=100 rule=npm:outdated:web-vitals reasons="A major dependency version bump always needs a human"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:package.json:dotenv verdict=needs_human score=100 rule=npm:outdated:dotenv reasons="A major dependency version bump always needs a human"
+2026-12-21T00:02:40+05:30 INFO  scout SCOUT target=software-discovery-tool job=dep:software-discovery-tool:package.json:mysql2 verdict=needs_human score=100 rule=npm:outdated:mysql2 reasons="Vulnerabilities always need a human, whatever the score would be"
+2026-12-21T00:02:40+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=367 ok=true
+2026-12-21T00:02:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=400 ok=true
+2026-12-21T00:02:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=406 ok=true
+2026-12-21T00:02:41+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:42+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=339 ok=true
+2026-12-21T00:02:42+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=343 ok=true
+2026-12-21T00:02:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=328 ok=true
+2026-12-21T00:02:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:43+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=308 ok=true
+2026-12-21T00:02:44+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=468 ok=true
+2026-12-21T00:02:44+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=447 ok=true
+2026-12-21T00:02:44+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9j3oUmtaqyOzQv verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-21T00:02:44+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=312 ok=true
+2026-12-21T00:02:45+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=362 ok=true
+2026-12-21T00:02:45+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=456 ok=true
+2026-12-21T00:02:45+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQn verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-21T00:02:46+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=400 ok=true
+2026-12-21T00:02:46+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQo verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-21T00:02:46+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=359 ok=true
+2026-12-21T00:02:47+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=477 ok=true
+2026-12-21T00:02:47+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H9h3oUmtaqyOzQt verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-21T00:02:47+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=503 ok=true
+2026-12-21T00:02:47+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ7 verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-21T00:02:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=507 ok=true
+2026-12-21T00:02:48+05:30 INFO  scout SCOUT target=software-discovery-tool job=AaKE7H_A3oUmtaqyOzQ8 verdict=dropped reason="an open debtshift pull request already exists for this issue"
+2026-12-21T00:02:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=325 ok=true
+2026-12-21T00:02:48+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=411 ok=true
+2026-12-21T00:02:49+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=406 ok=true
+2026-12-21T00:02:49+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=319 ok=true
+2026-12-21T00:02:50+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=438 ok=true
+2026-12-21T00:02:50+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=355 ok=true
+2026-12-21T00:02:50+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=413 ok=true
+2026-12-21T00:02:51+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=446 ok=true
+2026-12-21T00:02:52+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=388 ok=true
+2026-12-21T00:02:52+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=404 ok=true
+2026-12-21T00:02:54+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=355 ok=true
+2026-12-21T00:02:54+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=403 ok=true
+2026-12-21T00:02:54+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=404 ok=true
+2026-12-21T00:02:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=404 ok=true
+2026-12-21T00:02:55+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=406 ok=true
+2026-12-21T00:02:56+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:56+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=405 ok=true
+2026-12-21T00:02:56+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=404 ok=true
+2026-12-21T00:02:57+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=376 ok=true
+2026-12-21T00:02:57+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=373 ok=true
+2026-12-21T00:02:58+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=458 ok=true
+2026-12-21T00:02:58+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=329 ok=true
+2026-12-21T00:02:58+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=340 ok=true
+2026-12-21T00:02:59+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=876 ok=true
+2026-12-21T00:03:00+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=405 ok=true
+2026-12-21T00:03:00+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=353 ok=true
+2026-12-21T00:03:01+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=428 ok=true
+2026-12-21T00:03:01+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=416 ok=true
+2026-12-21T00:03:01+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=388 ok=true
+2026-12-21T00:03:02+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=323 ok=true
+2026-12-21T00:03:02+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=410 ok=true
+2026-12-21T00:03:03+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=427 ok=true
+2026-12-21T00:03:03+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=455 ok=true
+2026-12-21T00:03:03+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=401 ok=true
+2026-12-21T00:03:04+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=406 ok=true
+2026-12-21T00:03:04+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=448 ok=true
+2026-12-21T00:03:05+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=460 ok=true
+2026-12-21T00:03:05+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=417 ok=true
+2026-12-21T00:03:06+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=find_pull_request attempt=1 durationMs=334 ok=true
+2026-12-21T00:03:06+05:30 INFO  orch  ORCH target=software-discovery-tool decision=refill found=52 added=0 queued=3 reason=scout
+2026-12-21T00:03:06+05:30 INFO  orch  ORCH target=software-discovery-tool decision=wait waitMs=442090 reason=gap_between_jobs
+2026-12-21T00:05:18+05:30 INFO  orch  HEARTBEAT target=software-discovery-tool state=idle queue=9 modelUsd=0 tirionMinutes=0
+2026-12-21T00:10:18+05:30 INFO  orch  HEARTBEAT target=software-discovery-tool state=idle queue=9 modelUsd=0 tirionMinutes=0
+2026-12-21T00:10:29+05:30 WARN  orch  SKIP target=software-discovery-tool job=dep:software-discovery-tool:backend/package.json:supertest reason=dep_jobs_disabled
+2026-12-21T00:10:29+05:30 WARN  orch  SKIP target=software-discovery-tool job=dep:software-discovery-tool:react-frontend/package.json:@emotion/react reason=dep_jobs_disabled
+2026-12-21T00:10:29+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=claim (1/12) rule=javascript:S7773
+2026-12-21T00:10:30+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=claim (1/12) rule=javascript:S7773
+2026-12-21T00:10:30+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=worktree (2/12) rule=javascript:S7773
+2026-12-21T00:10:31+05:30 INFO  orch  CALL target=software-discovery-tool service=git operation=fetch attempt=1 durationMs=1195 ok=true
+2026-12-21T00:10:41+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=worktree (2/12) rule=javascript:S7773
+2026-12-21T00:10:41+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=tirion_fix (3/12) rule=javascript:S7773
+2026-12-21T00:11:13+05:30 INFO  orch  CALL target=software-discovery-tool service=tirion operation=run attempt=1 durationMs=31316 ok=true
+2026-12-21T00:11:13+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=tirion_fix (3/12) rule=javascript:S7773
+2026-12-21T00:11:13+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=guard (4/12) rule=javascript:S7773
+2026-12-21T00:11:16+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=guard (4/12) rule=javascript:S7773
+2026-12-21T00:11:16+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=test (5/12) rule=javascript:S7773
+2026-12-21T00:17:03+05:30 INFO  orch  HEARTBEAT target=software-discovery-tool state="job AaKE7H8E3oUmtaqyOzQm" queue=6 modelUsd=0 tirionMinutes=0
+2026-12-21T06:31:34+05:30 INFO  orch  HEARTBEAT target=software-discovery-tool state="job AaKE7H8E3oUmtaqyOzQm" queue=6 modelUsd=0 tirionMinutes=0
+2026-12-21T06:31:37+05:30 INFO  orch  CALL target=software-discovery-tool service=tirion operation=run attempt=1 durationMs=22472623 ok=true
+2026-12-21T06:31:37+05:30 WARN  fixer TIRION_FAILED target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm exitCode=1 stderrTail="tirion: session sess_40012dbfaa4305f9" reason=tirion_failed
+2026-12-21T06:31:40+05:30 WARN  fixer TIRION_FAILED_BUT_CHANGED target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm exitCode=1 reason=tirion_exit_nonzero_with_changes
+2026-12-21T06:32:08+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=test (5/12) rule=javascript:S7773
+2026-12-21T06:32:08+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=verify_issue (6/12) rule=javascript:S7773
+2026-12-21T06:32:10+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=verify_issue (6/12) rule=javascript:S7773
+2026-12-21T06:32:10+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=commit (7/12) rule=javascript:S7773
+2026-12-21T06:32:12+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=commit (7/12) rule=javascript:S7773
+2026-12-21T06:32:12+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=push (8/12) rule=javascript:S7773
+2026-12-21T06:32:18+05:30 INFO  orch  CALL target=software-discovery-tool service=git operation=push attempt=1 durationMs=4573 ok=true
+2026-12-21T06:32:18+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=push (8/12) rule=javascript:S7773
+2026-12-21T06:32:18+05:30 INFO  fixer STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=open_draft_pr (9/12) rule=javascript:S7773
+2026-12-21T06:32:21+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=create_draft_pull_request attempt=1 durationMs=2370 ok=true
+2026-12-21T06:32:22+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=add_labels attempt=1 durationMs=1017 ok=true
+2026-12-21T06:32:22+05:30 INFO  fixer STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=open_draft_pr (9/12) rule=javascript:S7773
+2026-12-21T06:32:22+05:30 INFO  baby  STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=gate_wait (10/12) rule=javascript:S7773
+2026-12-21T06:32:22+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_pull_request attempt=1 durationMs=571 ok=true
+2026-12-21T06:32:23+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=list_check_runs attempt=1 durationMs=505 ok=true
+2026-12-21T06:32:23+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=project_pull_requests/list attempt=1 durationMs=711 ok=true
+2026-12-21T06:33:24+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_pull_request attempt=1 durationMs=723 ok=true
+2026-12-21T06:33:24+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=project_pull_requests/list attempt=1 durationMs=359 ok=true
+2026-12-21T06:33:24+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=list_check_runs attempt=1 durationMs=575 ok=true
+2026-12-21T06:33:24+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=qualitygates/project_status attempt=1 durationMs=227 ok=true
+2026-12-21T06:33:25+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=project_pull_requests/list attempt=1 durationMs=543 ok=true
+2026-12-21T06:34:26+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_pull_request attempt=1 durationMs=653 ok=true
+2026-12-21T06:34:26+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=project_pull_requests/list attempt=1 durationMs=492 ok=true
+2026-12-21T06:34:26+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=list_check_runs attempt=1 durationMs=695 ok=true
+2026-12-21T06:34:26+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=qualitygates/project_status attempt=1 durationMs=250 ok=true
+2026-12-21T06:34:27+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=project_pull_requests/list attempt=1 durationMs=557 ok=true
+2026-12-21T06:34:27+05:30 INFO  baby  STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=gate_wait (10/12) rule=javascript:S7773
+2026-12-21T06:34:27+05:30 INFO  baby  STEP target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=finalize (12/12) rule=javascript:S7773
+2026-12-21T06:34:27+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_pull_request attempt=1 durationMs=444 ok=true
+2026-12-21T06:34:28+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=mark_ready_for_review attempt=1 durationMs=814 ok=true
+2026-12-21T06:34:29+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=add_labels attempt=1 durationMs=949 ok=true
+2026-12-21T06:34:29+05:30 INFO  baby  STEP_DONE target=software-discovery-tool job=AaKE7H8E3oUmtaqyOzQm step=finalize (12/12) rule=javascript:S7773
+2026-12-21T06:34:29+05:30 INFO  orch  ORCH target=software-discovery-tool decision=skip_new_jobs reason=timebox_closing
+2026-12-21T06:34:29+05:30 INFO  run   END target=software-discovery-tool finished=46 reason=timebox_closing
+2026-12-21T06:34:30+05:30 INFO  orch  CALL target=software-discovery-tool service=sonarqube operation=measures/component attempt=1 durationMs=273 ok=true
+2026-12-21T06:34:30+05:30 INFO  orch  CALL target=software-discovery-tool service=github operation=get_pull_request attempt=1 durationMs=494 ok=true
+2026-12-21T06:34:40+05:30 INFO  orch  CALL target=software-discovery-tool service=discord operation=post_message attempt=1 durationMs=1626 ok=true
