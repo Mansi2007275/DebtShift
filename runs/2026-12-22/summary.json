@@ -1,0 +1,961 @@
+{
+  "schemaVersion": 1,
+  "run": {
+    "id": "r-20261222",
+    "target": "Mansi2007275/software-discovery-tool",
+    "startedAt": "2026-12-21T18:41:51.818Z",
+    "endedAt": "2026-12-22T01:28:26.472Z",
+    "unattendedMs": 24394654,
+    "resumes": [],
+    "heartbeats": 16,
+    "stoppedBecause": "timebox_closing"
+  },
+  "kpis": {
+    "readyPrs": 0,
+    "fixedOnRetry": 0,
+    "skipped": 7,
+    "needsHuman": 38,
+    "guardBlocked": 1
+  },
+  "sonar": {
+    "before": {
+      "code_smells": 8,
+      "bugs": 5,
+      "vulnerabilities": 18,
+      "sqale_index": 73,
+      "coverage": 0
+    },
+    "after": {
+      "code_smells": 8,
+      "bugs": 5,
+      "vulnerabilities": 18,
+      "sqale_index": 73,
+      "coverage": 0
+    }
+  },
+  "debt": {
+    "proposedMinutes": 0,
+    "actualMergedMinutes": 0,
+    "mergedPrs": 0
+  },
+  "budget": {
+    "modelUsd": 0,
+    "modelUsdIsEstimate": true,
+    "tirionMinutes": 0,
+    "limits": {
+      "maxModelUsd": 5,
+      "maxTirionMinutesTotal": 240
+    }
+  },
+  "agents": {
+    "scout": {
+      "jobs": 50,
+      "activeMs": 0,
+      "llmCalls": 0,
+      "modelUsd": 0
+    },
+    "fixer": {
+      "jobs": 1,
+      "activeMs": 44183,
+      "llmCalls": 0,
+      "modelUsd": 0
+    },
+    "baby": {
+      "jobs": 0,
+      "activeMs": 0,
+      "llmCalls": 0,
+      "modelUsd": 0
+    },
+    "reporter": {
+      "jobs": 0,
+      "activeMs": 0,
+      "llmCalls": 0,
+      "modelUsd": 0
+    }
+  },
+  "orchestrator": [
+    {
+      "at": "2026-12-22T00:14:36+05:30",
+      "decision": "refill",
+      "reason": "scout"
+    },
+    {
+      "at": "2026-12-22T00:15:20+05:30",
+      "decision": "idle",
+      "reason": "queue_empty"
+    },
+    {
+      "at": "2026-12-22T00:36:57+05:30",
+      "decision": "refill",
+      "reason": "scout"
+    },
+    {
+      "at": "2026-12-22T00:36:57+05:30",
+      "decision": "idle",
+      "reason": "queue_empty"
+    },
+    {
+      "at": "2026-12-22T00:56:36+05:30",
+      "decision": "refill",
+      "reason": "scout"
+    },
+    {
+      "at": "2026-12-22T00:56:36+05:30",
+      "decision": "idle",
+      "reason": "queue_empty"
+    },
+    {
+      "at": "2026-12-22T06:58:26+05:30",
+      "decision": "refill",
+      "reason": "scout"
+    },
+    {
+      "at": "2026-12-22T06:58:26+05:30",
+      "decision": "skip_new_jobs",
+      "reason": "timebox_closing"
+    }
+  ],
+  "jobs": [
+    {
+      "key": "dep:software-discovery-tool:backend/package.json:express",
+      "rule": "npm:outdated:express",
+      "file": "backend/package.json",
+      "state": "SKIPPED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "skipReason": "dep_jobs_disabled",
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:36.254Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:backend/package.json:supertest",
+      "rule": "npm:outdated:supertest",
+      "file": "backend/package.json",
+      "state": "SKIPPED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "skipReason": "dep_jobs_disabled",
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T19:06:57.753Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:backend/package.json:swagger-jsdoc",
+      "rule": "npm:outdated:swagger-jsdoc",
+      "file": "backend/package.json",
+      "state": "SKIPPED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "skipReason": "dep_jobs_disabled",
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T19:26:36.633Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:react-slick",
+      "rule": "npm:outdated:react-slick",
+      "file": "react-frontend/package.json",
+      "state": "SKIPPED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "skipReason": "dep_jobs_disabled",
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:36.265Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:@emotion/react",
+      "rule": "npm:outdated:@emotion/react",
+      "file": "react-frontend/package.json",
+      "state": "SKIPPED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "skipReason": "dep_jobs_disabled",
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T19:06:57.788Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:@emotion/styled",
+      "rule": "npm:outdated:@emotion/styled",
+      "file": "react-frontend/package.json",
+      "state": "SKIPPED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "skipReason": "dep_jobs_disabled",
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T19:26:36.658Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:@vitejs/plugin-react",
+      "rule": "npm:outdated:@vitejs/plugin-react",
+      "file": "react-frontend/package.json",
+      "state": "QUEUED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:prop-types",
+      "rule": "npm:outdated:prop-types",
+      "file": "react-frontend/package.json",
+      "state": "QUEUED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:react-alice-carousel",
+      "rule": "npm:outdated:react-alice-carousel",
+      "file": "react-frontend/package.json",
+      "state": "QUEUED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:react-icons",
+      "rule": "npm:outdated:react-icons",
+      "file": "react-frontend/package.json",
+      "state": "QUEUED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:react-paginate",
+      "rule": "npm:outdated:react-paginate",
+      "file": "react-frontend/package.json",
+      "state": "QUEUED",
+      "attempts": 0,
+      "riskScore": -10,
+      "riskReasons": [
+        "A code smell with 10 minutes or less of effort (-10)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H-93oUmtaqyOzQ4",
+      "rule": "javascript:S9383",
+      "file": "bin/database_build.js",
+      "state": "SKIPPED",
+      "attempts": 0,
+      "riskScore": 20,
+      "riskReasons": [
+        "No test file covers bin/database_build.js (+20)"
+      ],
+      "effortMinutes": 5,
+      "merged": false,
+      "skipReason": "guard:out_of_scope",
+      "steps": [
+        {
+          "name": "claim",
+          "round": 0,
+          "startedAt": "2026-12-21T18:44:36.280Z",
+          "endedAt": "2026-12-21T18:44:36.770Z",
+          "outcome": "ok"
+        },
+        {
+          "name": "worktree",
+          "round": 0,
+          "startedAt": "2026-12-21T18:44:36.780Z",
+          "endedAt": "2026-12-21T18:44:38.498Z",
+          "outcome": "ok"
+        },
+        {
+          "name": "tirion_fix",
+          "round": 0,
+          "startedAt": "2026-12-21T18:44:38.507Z",
+          "endedAt": "2026-12-21T18:45:18.752Z",
+          "outcome": "ok"
+        },
+        {
+          "name": "guard",
+          "round": 0,
+          "startedAt": "2026-12-21T18:45:18.758Z",
+          "endedAt": "2026-12-21T18:45:20.488Z",
+          "outcome": "failed",
+          "error": "out_of_scope: out_of_scope: backend/debtshift-jest.json"
+        }
+      ],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:45:20.496Z"
+    },
+    {
+      "key": "AaKUcNx9KEsU7_AK654s",
+      "rule": "githubactions:S7637",
+      "file": ".github/workflows/sonar.yml",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H-W3oUmtaqyOzQ1",
+      "rule": "githubactions:S6505",
+      "file": ".github/workflows/frontend-security-audit.yml",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H-p3oUmtaqyOzQ2",
+      "rule": "githubactions:S8541",
+      "file": ".github/workflows/flake8.yml",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H-p3oUmtaqyOzQ3",
+      "rule": "githubactions:S8544",
+      "file": ".github/workflows/flake8.yml",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H_A3oUmtaqyOzQ5",
+      "rule": "python:S5332",
+      "file": "bin/package_build.py",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H_A3oUmtaqyOzQ6",
+      "rule": "python:S5332",
+      "file": "bin/package_build.py",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H-A3oUmtaqyOzQy",
+      "rule": "githubactions:S7637",
+      "file": ".github/workflows/updatesubmodules.yml",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H9e3oUmtaqyOzQq",
+      "rule": "docker:S6471",
+      "file": "backend/Dockerfile",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 15,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H9e3oUmtaqyOzQr",
+      "rule": "docker:S8543",
+      "file": "backend/Dockerfile",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H9e3oUmtaqyOzQs",
+      "rule": "docker:S6505",
+      "file": "backend/Dockerfile",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H9e3oUmtaqyOzQp",
+      "rule": "docker:S6470",
+      "file": "backend/Dockerfile",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 20,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H8E3oUmtaqyOzQi",
+      "rule": "javascript:S5689",
+      "file": "backend/index.js",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 5,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H8E3oUmtaqyOzQj",
+      "rule": "javascript:S2871",
+      "file": "backend/index.js",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 50,
+      "riskReasons": [
+        "Severity is CRITICAL (+30)",
+        "No test file covers backend/index.js (+20)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H8E3oUmtaqyOzQk",
+      "rule": "javascript:S2871",
+      "file": "backend/index.js",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 50,
+      "riskReasons": [
+        "Severity is CRITICAL (+30)",
+        "No test file covers backend/index.js (+20)"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H9h3oUmtaqyOzQu",
+      "rule": "jssecurity:S8476",
+      "file": "react-frontend/src/components/SearchBar.jsx",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 20,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H9_3oUmtaqyOzQx",
+      "rule": "css:S4657",
+      "file": "react-frontend/src/App.css",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 50,
+      "riskReasons": [
+        "Severity is CRITICAL (+30)",
+        "No test file covers react-frontend/src/App.css (+20)"
+      ],
+      "effortMinutes": 5,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H963oUmtaqyOzQw",
+      "rule": "css:S9424",
+      "file": "react-frontend/src/screens/Faq/faq.css",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 50,
+      "riskReasons": [
+        "Severity is BLOCKER (+30)",
+        "No test file covers react-frontend/src/screens/Faq/faq.css (+20)"
+      ],
+      "effortMinutes": 5,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H_A3oUmtaqyOzQ-",
+      "rule": "python:S5332",
+      "file": "bin/package_build.py",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H_A3oUmtaqyOzQ9",
+      "rule": "python:S5332",
+      "file": "bin/package_build.py",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H_A3oUmtaqyOzQ_",
+      "rule": "pythonsecurity:S8707",
+      "file": "bin/package_build.py",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H-W3oUmtaqyOzQ0",
+      "rule": "githubactions:S7637",
+      "file": ".github/workflows/create_agenda.yml",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "AaKE7H-B3oUmtaqyOzQz",
+      "rule": "githubactions:S7637",
+      "file": ".github/workflows/send_agenda.yml",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 30,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:backend/package.json:dotenv",
+      "rule": "npm:outdated:dotenv",
+      "file": "backend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "A major dependency version bump always needs a human"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:backend/package.json:jest",
+      "rule": "npm:outdated:jest",
+      "file": "backend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:backend/package.json:mysql2",
+      "rule": "npm:outdated:mysql2",
+      "file": "backend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:@mui/icons-material",
+      "rule": "npm:outdated:@mui/icons-material",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "A major dependency version bump always needs a human"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:@mui/material",
+      "rule": "npm:outdated:@mui/material",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "A major dependency version bump always needs a human"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:@testing-library/jest-dom",
+      "rule": "npm:outdated:@testing-library/jest-dom",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "A major dependency version bump always needs a human"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:@testing-library/react",
+      "rule": "npm:outdated:@testing-library/react",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "A major dependency version bump always needs a human"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:@testing-library/user-event",
+      "rule": "npm:outdated:@testing-library/user-event",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "A major dependency version bump always needs a human"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:react",
+      "rule": "npm:outdated:react",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "A major dependency version bump always needs a human"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:react-dom",
+      "rule": "npm:outdated:react-dom",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "A major dependency version bump always needs a human"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:react-router-dom",
+      "rule": "npm:outdated:react-router-dom",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:styled-components",
+      "rule": "npm:outdated:styled-components",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:vite",
+      "rule": "npm:outdated:vite",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:react-frontend/package.json:web-vitals",
+      "rule": "npm:outdated:web-vitals",
+      "file": "react-frontend/package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "A major dependency version bump always needs a human"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:package.json:dotenv",
+      "rule": "npm:outdated:dotenv",
+      "file": "package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "A major dependency version bump always needs a human"
+      ],
+      "effortMinutes": 60,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    },
+    {
+      "key": "dep:software-discovery-tool:package.json:mysql2",
+      "rule": "npm:outdated:mysql2",
+      "file": "package.json",
+      "state": "NEEDS_HUMAN",
+      "attempts": 0,
+      "riskScore": 100,
+      "riskReasons": [
+        "Vulnerabilities always need a human, whatever the score would be"
+      ],
+      "effortMinutes": 10,
+      "merged": false,
+      "steps": [],
+      "createdAt": "2026-12-21T18:44:13.034Z",
+      "updatedAt": "2026-12-21T18:44:13.034Z"
+    }
+  ]
+}
