@@ -60,9 +60,8 @@ async function waitUntilStepStarts(logPath: string, issue: string, step: string,
  * Prompt 09's `npm run plug-test -- --at-step <step>`: runs the real crew against the real target with a 1 job
  * limit, watches `night.log` for that step starting, sends SIGKILL, restarts, waits for completion, then checks
  * GitHub: exactly one pull request for the branch and one commit with the debtshift marker on its head.
- * Never merges, never touches a quality gate. Only the Fixer's steps (claim..open_draft_pr) run the real crew
- * today: `night.ts` still wires the stub worker (see BUILD-LOG.md), so `gate_wait`/`retry_fix`/`finalize` cannot
- * be pull-tested this way yet.
+ * Never merges, never touches a quality gate. `night.ts` runs the real Fixer and Babysitter by default, but this
+ * command still accepts only the Fixer's steps (claim..open_draft_pr): it refuses `gate_wait`/`retry_fix`/`finalize`.
  */
 export async function runPlugTestCommand(options: PlugTestOptions, deps: PlugTestDeps): Promise<number> {
   const evidence: string[] = [];

@@ -11,6 +11,13 @@ DebtShift is an overnight agent crew. It picks safe SonarQube issues and has Tir
 
 Built for the WeMakeDevs Night Shift hackathon (Sonar x Future AGI).
 
+## For judges
+
+- SonarQube finds each issue and Tirion writes each fix. A pull request is marked ready only after the quality gate passes.
+- Omega saves every step. After a crash the crew resumes the same job at the same step.
+- Try the plug test yourself: finish the setup in [Run it](#run-it), start `npm run night`, close the terminal in the middle of a job, then run `npm run night` again. Look for `RESUME` in `runs/<date>/night.log`. There is also `npm run plug-test -- --at-step <step>`, which does the kill and restart for you.
+- Evidence: [6.83 hour run log](runs/2026-12-22/night.log) and [morning report](runs/2026-12-22/morning-report.md).
+
 ## The problem
 
 Every codebase has small known issues that nobody has time to fix. They are easy to list and boring to do. A nightly crew can do the boring part as long as it is safe to leave alone and honest about what it did not finish.
@@ -111,7 +118,7 @@ You need Node 22.18 or newer plus git and the Tirion CLI and the Claude Code CLI
 
 ## Local website
 
-A small website shows the live run and the reports. It reads the same log files as the crew. The code is on the [`website`](https://github.com/Mansi2007275/DebtShift/tree/website) branch.
+A small website shows the live run and the reports. It reads the same log files as the crew. The code is in the [`website`](website) folder.
 
 | Home | Live run |
 |---|---|
@@ -120,7 +127,6 @@ A small website shows the live run and the reports. It reads the same log files 
 ![Heartbeat timeline with a longest continuous span of 6 hours 50 minutes](docs/images/website-timeline.png)
 
 ```sh
-git switch website
 npm install
 npm --prefix website install
 npm run website
@@ -132,7 +138,8 @@ Then open http://127.0.0.1:4173
 
 - It works on one target repo at a time.
 - The 6.83 hour run produced no ready pull request. Both ready ones came from earlier runs.
-- The website is not on `main` yet. It has less testing than the crew.
+- The website is new and has had less real use than the crew.
+- The automated crash recovery tests are flaky on CI. Two of the four time out there, even though the real crash and resume worked in the 23 Dec log.
 - It only takes small low-risk issues. Dependency updates are switched off.
 - Once the safe issues run out the crew sits idle until the timebox ends. A large part of the 6.83 hour run was idle time with regular checks for new work.
 - Earlier nights had gaps because the laptop went to sleep. Those logs are kept as they are.
@@ -146,7 +153,8 @@ Then open http://127.0.0.1:4173
 
 - **Tirion**: main build tool and the crew's fixer
 - **Claude Code**: review and debugging. Its CLI also serves as the model provider for the Omega agents
-- **Claude**: planning and prompts and the first draft of this README
+- **GitHub Copilot**: listed as co-author on 10 early commits
+- **Claude**: planning and prompts and the first draft of this README, demo video editing and drafts of the submission text
 
 ## License
 
