@@ -24,8 +24,12 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run test:coverage
+      - run: npx vitest run --coverage --exclude "tests/crash/**"
       - name: SonarQube Cloud scan
+        if: ${{ !cancelled() }}
         uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - name: Crash recovery tests
+        if: ${{ !cancelled() }}
+        run: npx vitest run tests/crash --maxWorkers=1
