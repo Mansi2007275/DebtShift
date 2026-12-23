@@ -21,7 +21,11 @@
     "live": "tsx src/index.ts live",
     "smoke": "tsx src/scripts/smoke-integrations.ts",
     "dashboard": "tsx src/index.ts not-built dashboard",
-    "dashboard:build": "tsx src/index.ts not-built dashboard:build"
+    "dashboard:build": "tsx src/index.ts not-built dashboard:build",
+    "website": "npm run website:build && tsx src/server/index.ts",
+    "website:serve": "tsx src/server/index.ts",
+    "website:build": "npm --prefix website run build",
+    "website:check": "tsx website/scripts/check.ts"
   },
   "keywords": [],
   "author": "Mansi Yadav",
@@ -29,6 +33,7 @@
   "type": "module",
   "private": true,
   "dependencies": {
+    "@fastify/static": "^8.3.0",
     "@future-agi/omega-core": "^1.5.0",
     "@future-agi/omega-memory": "^1.5.0",
     "@future-agi/omega-sdk": "^1.5.0",
@@ -36,6 +41,7 @@
     "commander": "^15.1.0",
     "dotenv": "^18.0.10",
     "execa": "^10.2.1",
+    "fastify": "^5.12.10",
     "zod": "^4.6.7"
   },
   "devDependencies": {
