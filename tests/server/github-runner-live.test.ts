@@ -1,6 +1,7 @@
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { loadConfig } from "../../src/config/load.js";
 import { createRequestJson } from "../../src/integrations/http.js";
 import { loadServerContext } from "../../src/server/context.js";
 import { createPullSource, noPullSource } from "../../src/server/github-prs.js";
@@ -119,9 +120,13 @@ describe("server context", () => {
   });
 
   it("says when no target is enabled", () => {
-    const config = projectConfig();
-    config.targets = config.targets.map((target) => ({ ...target, enabled: false, disabledReason: "test" }));
-    const context = loadServerContext(writeProject(config));
+    // The schema refuses a file with no enabled target, so disable them after a real load.
+    const load: typeof loadConfig = (dir) => {
+      const loaded = loadConfig(dir);
+      const targets = loaded.file.targets.map((target) => ({ ...target, enabled: false, disabledReason: "test" }));
+      return { ...loaded, file: { ...loaded.file, targets } };
+    };
+    const context = loadServerContext(writeProject(projectConfig()), load);
     expect(context.target).toBeNull();
     expect(context.configProblem).toMatch(/no enabled target/);
   });
