@@ -38,6 +38,23 @@ function collectStdout(child: ChildProcess): { lines: string[] } {
   return box;
 }
 
+/** Collects a child's stderr as it is produced, so it can be printed if the child exits non-zero. */
+function collectStderr(child: ChildProcess): { text: string } {
+  const box = { text: "" };
+  child.stderr?.on("data", (chunk: Buffer) => {
+    box.text += chunk.toString();
+  });
+  return box;
+}
+
+/** Asserts a clean exit, printing the child's collected stderr first when it did not exit 0. */
+function expectCleanExit(child: ChildProcess, stderr: { text: string }): void {
+  if (child.exitCode !== 0) {
+    console.error(`child exited ${String(child.exitCode)} (signal ${String(child.signalCode)}); stderr:\n${stderr.text}`);
+  }
+  expect(child.exitCode).toBe(0);
+}
+
 async function waitForHangingMarker(world: World, child: ChildProcess): Promise<void> {
   const markerPath = join(world.root, "hanging");
   for (let i = 0; i < 300 && child.exitCode === null && !existsSync(markerPath); i++) await sleep(100);
@@ -71,8 +88,9 @@ describe("crash-safety: the real Fixer and Babysitter", { timeout: 60_000 }, () 
 
     const second = spawnChild(world, { CRASH_GATE_READY: "1" });
     const out = collectStdout(second);
+    const secondErr = collectStderr(second);
     await waitForExit(second);
-    expect(second.exitCode).toBe(0);
+    expectCleanExit(second, secondErr);
     expect(out.lines.some((l) => l.startsWith("RESUME job=K1 from step tirion_fix"))).toBe(true);
 
     const recovered = job(world);
@@ -92,8 +110,9 @@ describe("crash-safety: the real Fixer and Babysitter", { timeout: 60_000 }, () 
     rmSync(join(world.root, "hanging"), { force: true });
 
     const second = spawnChild(world, { CRASH_GATE_READY: "1" });
+    const secondErr = collectStderr(second);
     await waitForExit(second);
-    expect(second.exitCode).toBe(0);
+    expectCleanExit(second, secondErr);
 
     const messages = commitMessages(world.remote, BRANCH).filter((m) => m.includes("[debtshift"));
     expect(messages).toHaveLength(1);
@@ -112,8 +131,9 @@ describe("crash-safety: the real Fixer and Babysitter", { timeout: 60_000 }, () 
     rmSync(join(world.root, "hanging"), { force: true });
 
     const second = spawnChild(world, { CRASH_GATE_READY: "1" });
+    const secondErr = collectStderr(second);
     await waitForExit(second);
-    expect(second.exitCode).toBe(0);
+    expectCleanExit(second, secondErr);
 
     const pullsAfterResume = (JSON.parse(readFileSync(world.githubState, "utf8")) as { pulls: unknown[] }).pulls;
     expect(pullsAfterResume).toHaveLength(1);
@@ -136,8 +156,9 @@ describe("crash-safety: the real Fixer and Babysitter", { timeout: 60_000 }, () 
 
     const second = spawnChild(world, { CRASH_GATE_READY: "1" });
     const out = collectStdout(second);
+    const secondErr = collectStderr(second);
     await waitForExit(second);
-    expect(second.exitCode).toBe(0);
+    expectCleanExit(second, secondErr);
     expect(out.lines.some((l) => l.startsWith("RESUME job=K1 from step gate_wait"))).toBe(true);
 
     const recovered = job(world);
@@ -148,8 +169,9 @@ describe("crash-safety: the real Fixer and Babysitter", { timeout: 60_000 }, () 
     // Finished jobs are never repeated: a third, uninterrupted run does no new work on this job.
     const third = spawnChild(world, { CRASH_GATE_READY: "1" });
     const thirdOut = collectStdout(third);
+    const thirdErr = collectStderr(third);
     await waitForExit(third);
-    expect(third.exitCode).toBe(0);
+    expectCleanExit(third, thirdErr);
     expect(thirdOut.lines).toContain("DONE state=READY_FOR_HUMAN");
     const unchanged = job(world);
     expect(unchanged.steps).toHaveLength(recovered.steps.length);

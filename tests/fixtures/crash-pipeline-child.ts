@@ -82,6 +82,21 @@ const server = setupServer(
     return found === undefined ? new HttpResponse(null, { status: 404 }) : HttpResponse.json(found);
   }),
   http.post(`${REPO}/issues/:number/labels`, () => HttpResponse.json([])),
+  // The Babysitter's `finalize` step calls GitHubClient.markReadyForReview/convertToDraft, which go through the
+  // GraphQL API, not REST: without this handler the real client's GraphQL POST has nothing to match (msw's
+  // onUnhandledFrame: "error" throws, crashing the child, or the client's own retry-with-backoff eats the clock
+  // until the test's own timeout). Flips the mocked pull's draft flag so setDraft's idempotency check still works.
+  http.post(`${API}/graphql`, async ({ request }) => {
+    const body = (await request.json()) as { query: string; variables?: { id?: string } };
+    const state = readGithubState();
+    const pull = state.pulls.find((p) => p.node_id === body.variables?.id);
+    if (pull !== undefined) {
+      if (body.query.includes("markPullRequestReadyForReview")) pull.draft = false;
+      else if (body.query.includes("convertPullRequestToDraft")) pull.draft = true;
+      writeGithubState(state);
+    }
+    return HttpResponse.json({ data: {} });
+  }),
   http.get(`${REPO}/commits/:ref/check-runs`, () =>
     HttpResponse.json({ total_count: 1, check_runs: [{ name: "ci", status: "completed", conclusion: "success", app: { slug: "gh" }, html_url: null }] }),
   ),
