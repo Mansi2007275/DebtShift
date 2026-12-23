@@ -1,5 +1,15 @@
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { createFixerAgent, fixPrompt, type FixerDeps } from "../src/agents/fixer.js";
+import {
+  createFixerAgent,
+  fixPrompt,
+  killLeftoverTirionPid,
+  requireTirionProgress,
+  runTestCommand,
+  runTirionTracked,
+  type FixerDeps,
+} from "../src/agents/fixer.js";
 import { ExternalServiceError } from "../src/errors.js";
 import type { LogInput } from "../src/logging/logger.js";
 import type { ChangedFile, GitClient, Worktree } from "../src/integrations/git.js";
@@ -7,8 +17,9 @@ import type { GitHubClient, PullRequest } from "../src/integrations/github.js";
 import type { ProcessResult, RunProcess } from "../src/integrations/process.js";
 import type { RuleDetail, SonarClient } from "../src/integrations/sonar.js";
 import type { TirionRequest, TirionRun } from "../src/integrations/tirion.js";
-import { transition } from "../src/pipeline/job.js";
+import { newJob, transition } from "../src/pipeline/job.js";
 import { context, fixture, issue, job, T0 } from "./pipeline-helpers.js";
+import { tempDir } from "./helpers.js";
 
 const claimed = (key: string) => {
   const j = job(key);
@@ -173,6 +184,157 @@ describe("fixPrompt", () => {
     expect(Date.now() - started).toBeLessThan(1000);
     expect(prompt).toContain("Rule guidance:");
   });
+
+  it("keeps a literal '<>' with nothing between it as ordinary text, not a tag", () => {
+    const prompt = fixPrompt(issue("K1"), { name: "n", descriptionHtml: "a<>b" }, limits, testCommand);
+    expect(prompt).toContain("Rule guidance: a<>b");
+  });
+
+  it("uses the issue's textRange.startLine when line itself is undefined", () => {
+    const withRange = { ...issue("K1"), line: undefined, textRange: { startLine: 42, endLine: 42, startOffset: 0, endOffset: 1 } };
+    const prompt = fixPrompt(withRange, { name: "n", descriptionHtml: "" }, limits, testCommand);
+    expect(prompt).toContain("line 42");
+  });
+
+  it("falls back to '?' when both line and textRange are undefined", () => {
+    const noLine = { ...issue("K1"), line: undefined, textRange: undefined };
+    const prompt = fixPrompt(noLine, { name: "n", descriptionHtml: "" }, limits, testCommand);
+    expect(prompt).toContain("line ?");
+  });
+
+  it("falls back to the issue's component when filePath is undefined", () => {
+    const noFilePath = { ...issue("K1"), filePath: undefined };
+    const prompt = fixPrompt(noFilePath, { name: "n", descriptionHtml: "" }, limits, testCommand);
+    expect(prompt).toContain(`File: ${noFilePath.component}`);
+    expect(prompt).toContain(`Limits: change only ${noFilePath.component}`);
+  });
+});
+
+describe("runTestCommand with a jest-json report", () => {
+  const jestCommand = {
+    cwd: ".",
+    command: "node" as const,
+    args: ["test.js"],
+    env: {},
+    timeoutSeconds: 10,
+    result: "jest-json" as const,
+    reportFile: "report.json",
+    knownFailures: ["old"],
+  };
+  const rawOk = (): ProcessResult => ({ exitCode: 0, stdout: "", stderr: "", timedOut: false, durationMs: 1 });
+
+  it("reports passed and known-failure counts when the report reads clean", async () => {
+    const worktree = tempDir();
+    writeFileSync(
+      join(worktree, "report.json"),
+      JSON.stringify({ testResults: [{ name: "a.test.js", status: "failed", assertionResults: [{ fullName: "a", status: "passed" }, { fullName: "old", status: "failed" }] }] }),
+    );
+    const run: RunProcess = vi.fn(() => Promise.resolve(rawOk()));
+    const outcome = await runTestCommand(run, worktree, jestCommand);
+    expect(outcome).toMatchObject({ ok: true, summary: "1 passed, 1 known failure(s)" });
+  });
+
+  it("fails when the report names a new failure", async () => {
+    const worktree = tempDir();
+    writeFileSync(
+      join(worktree, "report.json"),
+      JSON.stringify({ testResults: [{ name: "a.test.js", status: "failed", assertionResults: [{ fullName: "brandNew", status: "failed" }] }] }),
+    );
+    const run: RunProcess = vi.fn(() => Promise.resolve(rawOk()));
+    const outcome = await runTestCommand(run, worktree, jestCommand);
+    expect(outcome).toMatchObject({ ok: false, summary: "new failures: brandNew" });
+  });
+
+  it("fails with 'no test ran' when nothing passed or failed, and there were no new failures", async () => {
+    const worktree = tempDir();
+    writeFileSync(join(worktree, "report.json"), JSON.stringify({ testResults: [] }));
+    const run: RunProcess = vi.fn(() => Promise.resolve(rawOk()));
+    const outcome = await runTestCommand(run, worktree, jestCommand);
+    expect(outcome).toMatchObject({ ok: false, summary: "new failures: no test ran" });
+  });
+
+  it("fails without reading a report when the test command wrote none", async () => {
+    const worktree = tempDir();
+    const run: RunProcess = vi.fn(() => Promise.resolve({ ...rawOk(), exitCode: 1 }));
+    const outcome = await runTestCommand(run, worktree, jestCommand);
+    expect(outcome).toMatchObject({ ok: false, summary: "test command exited 1 and wrote no report" });
+  });
+});
+
+describe("requireTirionProgress", () => {
+  it("falls back to the -1 placeholder exit code when Tirion's own exitCode is null", async () => {
+    const f = fixture();
+    const j = job("K1");
+    const git = { changedFiles: vi.fn(() => Promise.resolve([{ path: "a.js", status: "modified" }])) } as unknown as GitClient;
+    const run: TirionRun = { ok: false, exitCode: null, summary: "", durationMs: 1, timedOut: true, model: undefined, sessionId: undefined, failure: "", stderrTail: "" };
+    await requireTirionProgress({ git }, "/wt/K1", j, { log: f.log }, run, "fixer", "fallback");
+    const warnEvent = f.events.find((e) => e.event === "TIRION_FAILED_BUT_CHANGED");
+    expect(warnEvent?.data).toMatchObject({ exitCode: -1 });
+  });
+
+  it("falls back to the caller's failureSummary when Tirion reported an empty failure", async () => {
+    const f = fixture();
+    const j = job("K1");
+    const git = { changedFiles: vi.fn(() => Promise.resolve([])) } as unknown as GitClient;
+    const run: TirionRun = { ok: false, exitCode: 1, summary: "", durationMs: 1, timedOut: false, model: undefined, sessionId: undefined, failure: "", stderrTail: "" };
+    await expect(requireTirionProgress({ git }, "/wt/K1", j, { log: f.log }, run, "fixer", "the caller's own fallback reason")).rejects.toThrow(
+      "the caller's own fallback reason",
+    );
+  });
+
+  it("does nothing when Tirion itself reports ok", async () => {
+    const f = fixture();
+    const j = job("K1");
+    const changedFiles = vi.fn();
+    const git = { changedFiles } as unknown as GitClient;
+    const run: TirionRun = { ok: true, exitCode: 0, summary: "done", durationMs: 1, timedOut: false, model: undefined, sessionId: undefined, failure: "", stderrTail: "" };
+    await requireTirionProgress({ git }, "/wt/K1", j, { log: f.log }, run, "fixer", "unused");
+    expect(changedFiles).not.toHaveBeenCalled();
+  });
+});
+
+describe("killLeftoverTirionPid", () => {
+  it("does nothing when the job has no saved pid", async () => {
+    const f = fixture();
+    const j = job("K1");
+    await killLeftoverTirionPid(j, { store: f.store });
+    expect(j.tirionPid).toBeUndefined();
+  });
+
+  it("clears a saved pid for a process that is no longer alive", async () => {
+    const f = fixture();
+    const j = job("K1");
+    j.tirionPid = 999_999_999; // very unlikely to be a real, alive pid
+    await killLeftoverTirionPid(j, { store: f.store });
+    expect(j.tirionPid).toBeUndefined();
+  });
+});
+
+describe("runTirionTracked", () => {
+  it("saves the pid Tirion reports, then clears it once Tirion finishes", async () => {
+    const f = fixture();
+    const j = job("K1");
+    const tirion = vi.fn((request: TirionRequest) => {
+      request.onPid?.(4242);
+      request.onPid?.(undefined);
+      const run: TirionRun = { ok: true, exitCode: 0, summary: "ok", durationMs: 1, timedOut: false, model: undefined, sessionId: undefined, failure: "", stderrTail: "" };
+      return Promise.resolve(run);
+    });
+    await runTirionTracked({ tirion }, j, { store: f.store, log: f.log }, { worktree: "/wt/K1", prompt: "p", timeoutMinutes: 1 }, "fixer");
+    expect(j.tirionPid).toBeUndefined();
+  });
+
+  it("logs a null exit code as -1 when Tirion fails", async () => {
+    const f = fixture();
+    const j = job("K1");
+    const tirion = vi.fn(() => {
+      const run: TirionRun = { ok: false, exitCode: null, summary: "", durationMs: 1, timedOut: true, model: undefined, sessionId: undefined, failure: "timed out", stderrTail: "" };
+      return Promise.resolve(run);
+    });
+    await runTirionTracked({ tirion }, j, { store: f.store, log: f.log }, { worktree: "/wt/K1", prompt: "p", timeoutMinutes: 1 }, "fixer");
+    const failedEvent = f.events.find((e) => e.event === "TIRION_FAILED");
+    expect(failedEvent?.data).toMatchObject({ exitCode: -1 });
+  });
 });
 
 describe("createFixerAgent", () => {
@@ -303,5 +465,83 @@ describe("createFixerAgent", () => {
     expect(w.createDraftPullRequest).toHaveBeenCalledTimes(1);
     expect(w.git.pushCalls).toBe(1);
     expect(j.prNumber).toBe(1);
+  });
+
+  it("throws TestsFailedError when the test still fails after the retry", async () => {
+    const w = world();
+    const deps = { ...w.deps, run: vi.fn(() => Promise.resolve(ok({ exitCode: 1, stderr: "still failing" }))) };
+    const f = fixture();
+    const j = claimed("K1");
+    await expect(createFixerAgent(deps).handle(j, context(f))).rejects.toMatchObject({ code: "TESTS_FAILED" });
+  });
+
+  it("uses the test command's own non-empty stdout for the retry prompt, not the stderr fallback", async () => {
+    const w = world();
+    const deps = { ...w.deps, run: vi.fn(() => Promise.resolve(ok({ exitCode: 1, stdout: "FAIL src/K1.test.js" }))) };
+    const f = fixture();
+    const j = claimed("K1");
+    await expect(createFixerAgent(deps).handle(j, context(f))).rejects.toMatchObject({ code: "TESTS_FAILED" });
+    const retryCall = w.tirion.mock.calls[1]?.[0] as { prompt: string } | undefined;
+    expect(retryCall?.prompt).toContain("FAIL src/K1.test.js");
+  });
+
+  it("propagates IssueStillPresentError when even the verify retry never touches the issue's own file", async () => {
+    const w = world();
+    w.tirion.mockImplementation(() => {
+      w.git.changed = [{ path: "src/K1.test.js", status: "modified" }];
+      w.git.diff = "+test\n";
+      return Promise.resolve({ ok: true, exitCode: 0, summary: "s", durationMs: 1, timedOut: false, model: undefined, sessionId: undefined, failure: "", stderrTail: "" });
+    });
+    const f = fixture();
+    const j = claimed("K1");
+    await expect(createFixerAgent(w.deps).handle(j, context(f))).rejects.toMatchObject({ code: "ISSUE_STILL_PRESENT" });
+  });
+
+  it("continues past a non-ok verify retry that still touched the file, recording the stderr it reported", async () => {
+    const w = world();
+    w.tirion.mockImplementationOnce(() => {
+      w.git.changed = [{ path: "src/K1.test.js", status: "modified" }];
+      w.git.diff = "+test\n";
+      return Promise.resolve({ ok: true, exitCode: 0, summary: "s", durationMs: 1, timedOut: false, model: undefined, sessionId: undefined, failure: "", stderrTail: "" });
+    });
+    w.tirion.mockImplementationOnce(() => {
+      w.git.changed = [{ path: "src/K1.js", status: "modified" }];
+      w.git.diff = "+fixed\n";
+      return Promise.resolve({ ok: false, exitCode: 1, summary: "", durationMs: 1, timedOut: false, model: undefined, sessionId: undefined, failure: "exit 1: baseline test failed", stderrTail: "" });
+    });
+    const f = fixture();
+    const j = claimed("K1");
+    await createFixerAgent(w.deps).handle(j, context(f));
+    expect(j.state).toBe("PR_DRAFT");
+    expect(j.issueVerified).toBe("fixed");
+  });
+
+  it("falls back to reading the head SHA when commit reports none", async () => {
+    const w = world();
+    const git = w.deps.git as unknown as { commit: ReturnType<typeof vi.fn>; headSha: ReturnType<typeof vi.fn> };
+    git.commit.mockResolvedValueOnce(undefined);
+    const f = fixture();
+    const j = claimed("K1");
+    await createFixerAgent(w.deps).handle(j, context(f));
+    expect(j.headSha).toBe("sha1234567");
+  });
+
+  it("falls back to the issue's component as the allowed path when filePath is undefined", async () => {
+    const w = world();
+    const customIssue = { ...issue("K1"), filePath: undefined };
+    w.tirion.mockImplementationOnce(() => {
+      w.git.changed = [{ path: customIssue.component, status: "modified" }];
+      w.git.diff = "+fixed\n";
+      return Promise.resolve({ ok: true, exitCode: 0, summary: "s", durationMs: 1, timedOut: false, model: undefined, sessionId: undefined, failure: "", stderrTail: "" });
+    });
+    const j = newJob({ targetId: "t", issue: customIssue, risk: { score: 0, reasons: [] }, state: "QUEUED", now: T0.toISOString() });
+    transition(j, "CLAIMED", T0.toISOString());
+    const f = fixture();
+    await createFixerAgent(w.deps).handle(j, context(f));
+    expect(j.state).toBe("PR_DRAFT");
+    // The prompt's "File:" and "Limits:" lines fall back to issue.component when filePath is undefined.
+    const firstPrompt = (w.tirion.mock.calls[0]?.[0] as { prompt: string }).prompt;
+    expect(firstPrompt).toContain(`File: ${customIssue.component}`);
+    expect(firstPrompt).toContain(`change only ${customIssue.component}`);
   });
 });
