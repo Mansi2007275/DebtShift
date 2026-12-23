@@ -7,3 +7,4 @@ dist/
 STOP
 coverage/
 .ref_events.txt
+website/public/data/
