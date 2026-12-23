@@ -23,6 +23,21 @@ describe("bumpType", () => {
   ])("from %s to %s is %s", (from, to, expected) => {
     expect(bumpType(from, to)).toBe(expected);
   });
+
+  it("treats a version with no digit.digit.digit triple as 0.0.0 (edge case)", () => {
+    expect(bumpType("unknown", "unknown")).toBe("patch");
+  });
+
+  it("finds the first digit.digit.digit triple even with a leading non-digit prefix", () => {
+    expect(bumpType("v1.2.3", "v2.0.0")).toBe("major");
+  });
+
+  it("handles a very long input without hanging (no catastrophic backtracking)", () => {
+    const longDigits = "9".repeat(50_000);
+    const started = Date.now();
+    expect(bumpType(longDigits, longDigits)).toBe("patch");
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
 });
 
 describe("toDependencyIssue", () => {

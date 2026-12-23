@@ -142,6 +142,37 @@ describe("fixPrompt", () => {
     expect(prompt).toContain("Do not add NOSONAR or eslint-disable comments.");
     expect(fixPrompt(issue("K1"), { name: "n", descriptionHtml: "" }, limits, testCommand, "extra line")).toContain("extra line");
   });
+
+  it("strips HTML tags from the rule guidance for normal markup", () => {
+    const descriptionHtml = "<p>Use <code>const</code> instead of <code>var</code>.</p>";
+    const prompt = fixPrompt(issue("K1"), { name: "n", descriptionHtml }, limits, testCommand);
+    expect(prompt).toContain("Rule guidance: Use const instead of var .");
+  });
+
+  it("strips HTML tags for an edge case with an unterminated tag and an empty tag", () => {
+    // A `<` with no following `>` is left as a literal character, and `<>` (empty content) does not count as a
+    // tag either -- matching the old /<[^>]+>/g regex exactly, including its quirk of spanning embedded `<`
+    // characters up to the next `>`.
+    const descriptionHtml = "<br not closed and <>empty tag";
+    const prompt = fixPrompt(issue("K1"), { name: "n", descriptionHtml }, limits, testCommand);
+    expect(prompt).toContain("Rule guidance: empty tag");
+  });
+
+  it("strips tags from a very long input without hanging", () => {
+    const descriptionHtml = `${"<b>".repeat(20_000)}payload text`;
+    const started = Date.now();
+    const prompt = fixPrompt(issue("K1"), { name: "n", descriptionHtml }, limits, testCommand);
+    expect(Date.now() - started).toBeLessThan(1000);
+    expect(prompt).toContain("Rule guidance: payload text");
+  });
+
+  it("strips a very long run of unterminated '<' characters without hanging", () => {
+    const descriptionHtml = "<".repeat(50_000);
+    const started = Date.now();
+    const prompt = fixPrompt(issue("K1"), { name: "n", descriptionHtml }, limits, testCommand);
+    expect(Date.now() - started).toBeLessThan(1000);
+    expect(prompt).toContain("Rule guidance:");
+  });
 });
 
 describe("createFixerAgent", () => {

@@ -172,7 +172,9 @@ describe("heartbeat", () => {
   });
 
   it("works with real timers", () => {
-    startHeartbeat(60, () => undefined)();
+    const stop = startHeartbeat(60, () => undefined);
+    expect(typeof stop).toBe("function");
+    expect(() => stop()).not.toThrow();
   });
 });
 

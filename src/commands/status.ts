@@ -9,7 +9,7 @@ export function runStatus(deps: { rootDir: string; out: (text: string) => void }
   try {
     runs = readdirSync(stateDir)
       .filter((name) => /^r-\d{8}$/.test(name))
-      .sort();
+      .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   } catch {
     // No state folder yet.
   }

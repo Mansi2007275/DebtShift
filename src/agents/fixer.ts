@@ -33,7 +33,35 @@ export interface FixerDeps {
   readonly sonarProjectKey: string;
 }
 
-const stripHtml = (html: string): string => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+/**
+ * Replaces each `<...>` tag (matching the old `/<[^>]+>/g` regex exactly, including its empty-tag exclusion) with a
+ * single space, scanning left to right instead of backtracking a regex: linear in the input length.
+ */
+function stripTags(html: string): string {
+  let out = "";
+  let i = 0;
+  while (i < html.length) {
+    if (html[i] === "<") {
+      const close = html.indexOf(">", i + 1);
+      // No ">" anywhere after i means none exists after any later position either: append the remainder once
+      // instead of letting every following "<" repeat an indexOf scan over a shrinking tail (that was quadratic).
+      if (close === -1) {
+        out += html.slice(i);
+        break;
+      }
+      if (close > i + 1) {
+        out += " ";
+        i = close + 1;
+        continue;
+      }
+    }
+    out += html[i];
+    i++;
+  }
+  return out;
+}
+
+const stripHtml = (html: string): string => stripTags(html).replace(/\s+/g, " ").trim();
 
 const sonarIssueLink = (deps: Pick<FixerDeps, "sonarBaseUrl" | "sonarProjectKey">, issue: SonarIssue): string =>
   `${deps.sonarBaseUrl}/project/issues?id=${encodeURIComponent(deps.sonarProjectKey)}&issues=${encodeURIComponent(issue.key)}&open=${encodeURIComponent(issue.key)}`;
@@ -222,7 +250,6 @@ async function runGuard(
   if (!result.ok) {
     await deps.git.resetWorktree(issueKey);
     const rule = result.violations[0]?.split(":")[0] ?? "diff_guard";
-    console.error("GUARD", JSON.stringify({ violations: result.violations, changedFiles, allowedPaths }));
     throw new GuardBlockedError(rule, result.violations.join("; ").slice(0, 300));
   }
   return { changedFileCount: changedFiles.length };

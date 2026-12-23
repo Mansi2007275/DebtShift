@@ -36,11 +36,51 @@ function parseJson<T>(schema: z.ZodType<T>, text: string, fallback: T): T {
   }
 }
 
+const isDigit = (char: string | undefined): boolean => char !== undefined && char >= "0" && char <= "9";
+
+/** Index just past the run of ASCII digits starting at `start` (possibly `start` itself, if none). */
+function digitRunEnd(text: string, start: number): number {
+  let i = start;
+  while (isDigit(text[i])) i++;
+  return i;
+}
+
+/**
+ * Finds the first `digits.digits.digits` substring, matching the old `/(\d+)\.(\d+)\.(\d+)/` regex exactly, by
+ * scanning left to right instead of backtracking a regex: no catastrophic backtracking on adversarial input.
+ */
 function versionTriple(version: string): [number, number, number] {
-  const match = /(\d+)\.(\d+)\.(\d+)/.exec(version);
-  if (match === null) return [0, 0, 0];
-  const [, major = "0", minor = "0", patch = "0"] = match;
-  return [Number(major), Number(minor), Number(patch)];
+  let start = 0;
+  while (start < version.length) {
+    if (!isDigit(version[start])) {
+      start++;
+      continue;
+    }
+    const majorEnd = digitRunEnd(version, start);
+    // Every position inside [start, majorEnd) is the same digit run, so it reaches this same majorEnd and fails
+    // for the same reason: jump straight past the whole run instead of retrying one character at a time (that
+    // retry-by-one was the quadratic part, since digitRunEnd would rescan the run from each inner position).
+    if (version[majorEnd] !== ".") {
+      start = majorEnd;
+      continue;
+    }
+    const minorEnd = digitRunEnd(version, majorEnd + 1);
+    if (minorEnd === majorEnd + 1 || version[minorEnd] !== ".") {
+      start = majorEnd;
+      continue;
+    }
+    const patchEnd = digitRunEnd(version, minorEnd + 1);
+    if (patchEnd === minorEnd + 1) {
+      start = majorEnd;
+      continue;
+    }
+    return [
+      Number(version.slice(start, majorEnd)),
+      Number(version.slice(majorEnd + 1, minorEnd)),
+      Number(version.slice(minorEnd + 1, patchEnd)),
+    ];
+  }
+  return [0, 0, 0];
 }
 
 export function bumpType(from: string, to: string): BumpType {
