@@ -2,6 +2,11 @@
 
 **Tech debt paid down while you sleep.**
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=Mansi2007275_DebtShift&metric=alert_status)](https://sonarcloud.io/project/overview?id=Mansi2007275_DebtShift)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Mansi2007275_DebtShift&metric=coverage)](https://sonarcloud.io/project/overview?id=Mansi2007275_DebtShift)
+
+[Watch the demo](https://youtu.be/DyRDbjDtHxE) · [6.83 hour run log](runs/2026-12-22/night.log) · [Morning report](runs/2026-12-22/morning-report.md)
+
 DebtShift is an overnight agent crew. It picks safe SonarQube issues and has Tirion fix each one in its own git worktree. It opens draft pull requests and waits for the SonarQube quality gate. In the morning you get an honest report. It never merges anything.
 
 Built for the WeMakeDevs Night Shift hackathon (Sonar x Future AGI).
@@ -12,17 +17,7 @@ Every codebase has small known issues that nobody has time to fix. They are easy
 
 ## How it works
 
-```mermaid
-flowchart LR
-  S[SonarQube issues] --> A[Scout]
-  A --> B[Fixer with Tirion]
-  B --> C[Guard and tests]
-  C --> D[Draft PR]
-  D --> E[Babysitter]
-  E -->|gate passed| F[Ready for review]
-  E -->|gate failed| B
-  F --> G[Morning report]
-```
+![How DebtShift works: SonarQube to Scout to Tirion to the guard and tests to a draft pull request. Babysitter checks the gate. A fail goes back to Tirion and a pass goes to a human.](docs/images/architecture.png)
 
 | Agent | Job |
 |---|---|
@@ -51,9 +46,31 @@ Target: [Mansi2007275/software-discovery-tool](https://github.com/Mansi2007275/s
 
 Logs and reports for every night are in [`runs/`](runs/).
 
+### A real pull request
+
+Tirion wrote the fix in [#8](https://github.com/Mansi2007275/software-discovery-tool/pull/8). The checks passed so the crew marked it ready. A human still has to merge it.
+
+![Pull request 8 with the debtshift:ready label and all checks passed](docs/images/pr-ready.png)
+
+### Our own quality gate
+
+SonarQube found 4 issues in this repo. Tirion fixed all 4.
+
+![SonarQube Cloud shows quality gate passed with 0 issues and 83.8% coverage](docs/images/quality-gate.png)
+
+### The morning report
+
+It goes to Discord and it admits a bad night.
+
+![Discord report that says ready 0 and skipped 12 and needs human 38](docs/images/morning-report.png)
+
 ### Pull-the-plug test
 
 We killed the process in the middle of a job and started it again. It resumed from the checkpoint and opened one draft PR ([#2](https://github.com/Mansi2007275/software-discovery-tool/pull/2)) with no duplicate.
+
+We did it again on 23 Dec. The log shows `afterCrash=true` and then `RESUME` at the same job and the same step. 40 finished jobs were skipped.
+
+![Log lines that show the crash and the resume at the tirion_fix step](docs/images/crash-resume.png)
 
 ## Safety rules
 
@@ -92,10 +109,30 @@ You need Node 22.18 or newer plus git and the Tirion CLI and the Claude Code CLI
    npm run report -- --date YYYY-MM-DD
    ```
 
+## Local website
+
+A small website shows the live run and the reports. It reads the same log files as the crew. The code is on the [`website`](https://github.com/Mansi2007275/DebtShift/tree/website) branch.
+
+| Home | Live run |
+|---|---|
+| ![Website home page](docs/images/website-home.png) | ![Live page that shows Tirion at step 3 of 12](docs/images/website-live.png) |
+
+![Heartbeat timeline with a longest continuous span of 6 hours 50 minutes](docs/images/website-timeline.png)
+
+```sh
+git switch website
+npm install
+npm --prefix website install
+npm run website
+```
+
+Then open http://127.0.0.1:4173
+
 ## Honest limits
 
 - It works on one target repo at a time.
 - The 6.83 hour run produced no ready pull request. Both ready ones came from earlier runs.
+- The website is not on `main` yet. It has less testing than the crew.
 - It only takes small low-risk issues. Dependency updates are switched off.
 - Once the safe issues run out the crew sits idle until the timebox ends. A large part of the 6.83 hour run was idle time with regular checks for new work.
 - Earlier nights had gaps because the laptop went to sleep. Those logs are kept as they are.
